@@ -1,0 +1,42 @@
+/**
+ * Everything that identifies the business. Values that only you know come from environment variables
+ * and are hidden in the UI until they are set, so the site never shows an invented phone number or address.
+ */
+const env = (v: string | undefined) => (v && v.trim() ? v.trim() : undefined);
+
+export const site = {
+  name: "Digitallitt",
+  url: (env(process.env.NEXT_PUBLIC_SITE_URL) ?? "http://localhost:3000").replace(/\/$/, ""),
+  positioning: "End-to-end digital marketing and business growth partner",
+  headline: "Your Business. Our Digital Universe.",
+  supporting: "From your first impression to your next conversion, we connect every stage of your digital growth.",
+  story: "From Business to Brand. From Visibility to Revenue.",
+  email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
+  phone: env(process.env.NEXT_PUBLIC_CONTACT_PHONE),
+  /** digits only, with country code */
+  whatsapp: env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER)?.replace(/\D/g, ""),
+  bookingUrl: env(process.env.NEXT_PUBLIC_BOOKING_URL),
+  address: env(process.env.NEXT_PUBLIC_CONTACT_ADDRESS),
+  gaId: env(process.env.NEXT_PUBLIC_GA_ID),
+  social: {
+    Instagram: env(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
+    LinkedIn: env(process.env.NEXT_PUBLIC_LINKEDIN_URL),
+    Facebook: env(process.env.NEXT_PUBLIC_FACEBOOK_URL),
+    YouTube: env(process.env.NEXT_PUBLIC_YOUTUBE_URL),
+  },
+} as const;
+
+export const whatsappLink = (text = "Hi Digitallitt, I'd like to talk about growing my business.") =>
+  site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}` : undefined;
+
+/** The demonstration client that stars in the journey. Change it here and every interface follows. */
+export const demo = {
+  name: "Your Business",
+  sign: "YOUR BUSINESS",
+  trade: "Handmade homeware",
+  domain: "yourbusiness.example",
+  handle: "yourbusiness",
+  query: "handmade homeware near me",
+  genericQuery: "handmade ceramic vases",
+  street: "High Street",
+};

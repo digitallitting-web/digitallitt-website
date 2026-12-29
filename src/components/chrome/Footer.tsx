@@ -1,0 +1,53 @@
+import Link from "next/link";
+import { site, whatsappLink } from "@/config/site";
+import { byGroup, groups } from "@/content/services";
+import { ModeSwitch } from "@/components/journey/ModeSwitch";
+import { ConsentButton } from "./Consent";
+import { Wordmark } from "./Wordmark";
+
+export function Footer() {
+  const wa = whatsappLink();
+  const social = Object.entries(site.social).filter(([, v]) => v) as [string, string][];
+  return (
+    <footer className="relative z-10 border-t border-soft/10 bg-obsidian">
+      <div className="wrap grid grid-cols-2 gap-x-8 gap-y-10 py-16 lg:grid-cols-6">
+        <div className="col-span-2">
+          <Wordmark className="h-10 w-auto" />
+          <p className="mt-5 max-w-[32ch] text-mute">{site.positioning}.</p>
+          <ul className="mt-6 space-y-1 font-semibold">
+            {site.email && <li><a className="inline-block py-1 hover:text-white" href={`mailto:${site.email}`}>{site.email}</a></li>}
+            {site.phone && <li><a className="inline-block py-1 hover:text-white" href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}>{site.phone}</a></li>}
+            {wa && <li><a className="inline-block py-1 hover:text-white" href={wa} rel="noopener">WhatsApp</a></li>}
+            {site.address && <li className="text-mute">{site.address}</li>}
+            <li><Link className="inline-block py-1 hover:text-white" href="/contact">Start an enquiry</Link></li>
+          </ul>
+        </div>
+        {groups.map((g) => (
+          <nav key={g.name} aria-label={g.name}>
+            <p className="font-display font-semibold tracking-tight">{g.name}</p>
+            <ul className="mt-3 text-[0.975rem]">
+              {byGroup(g.name).map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/services/${s.slug}`} className="inline-block py-1.5 leading-snug text-mute hover:text-white">{s.short}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-soft/10 py-6 text-[0.925rem] text-mute">
+        <p>&copy; {new Date().getFullYear()} {site.name}</p>
+        <ul className="flex flex-wrap items-center gap-x-6">
+          {[["About", "/about"], ["Our Work", "/work"], ["Insights", "/insights"], ["Privacy", "/privacy"]].map(([l, h]) => (
+            <li key={h}><Link href={h} className="inline-block py-2 hover:text-white">{l}</Link></li>
+          ))}
+          <li><ModeSwitch /></li>
+          {site.gaId && <li><ConsentButton /></li>}
+          {social.map(([n, u]) => (
+            <li key={n}><a href={u} rel="noopener" className="inline-block py-2 hover:text-white">{n}</a></li>
+          ))}
+        </ul>
+      </div>
+    </footer>
+  );
+}
