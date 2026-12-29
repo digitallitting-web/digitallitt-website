@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { site, whatsappLink } from "@/config/site";
 import type { EnquiryErrors } from "@/lib/enquiry";
 import { budgets, serviceOptions } from "@/lib/enquiry-options";
@@ -26,6 +26,21 @@ export function EnquiryForm({ preselect, source }: { preselect?: string; source:
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [problem, setProblem] = useState<string>("failed");
   const [sentTo, setSentTo] = useState("");
+  const line = useRef<HTMLDivElement>(null);
+  const fill = () => {
+    if (!form.current || !line.current) return;
+    const d = new FormData(form.current), done = ["name", "business", "email", "goals", "consent"].filter((k) => String(d.get(k) ?? "").trim()).length + (d.getAll("services").length ? 1 : 0);
+    line.current.style.setProperty("--f", `${done / 6}`);
+  };
+  // the wishes chosen in the plan above, or carried over from another page, tick the matching services
+  useEffect(() => {
+    const tick = (slugs: string[]) => { form.current?.querySelectorAll<HTMLInputElement>('[name="services"]').forEach((c) => { c.checked = slugs.includes(c.value); }); fill(); };
+    const from = new URLSearchParams(location.search).get("services");
+    if (from) tick(from.split(","));
+    const plan = (e: Event) => tick((e as CustomEvent<string[]>).detail);
+    addEventListener("plan", plan);
+    return () => removeEventListener("plan", plan);
+  }, []);
   const started = useRef(false), busy = useRef(false);
   useEffect(() => { if (state === "sent" || state === "error") result.current?.focus(); }, [state]);
 
@@ -97,7 +112,8 @@ export function EnquiryForm({ preselect, source }: { preselect?: string; source:
     </div>
   );
   return (
-    <form ref={form} noValidate onSubmit={submit} onFocus={() => { if (!started.current) { started.current = true; checks().catch(() => {}); track("enquiry_start", { place: source }); } }} className="grid gap-x-5 gap-y-3.5 sm:grid-cols-2" aria-label="Enquiry form">
+    <form ref={form} noValidate onSubmit={submit} onInput={fill} onFocus={() => { if (!started.current) { started.current = true; checks().catch(() => {}); track("enquiry_start", { place: source }); } }} className="grid gap-x-5 gap-y-3.5 sm:grid-cols-2" aria-label="Enquiry form">
+      <div ref={line} aria-hidden className="form-line sm:col-span-2" style={{ "--f": 0 } as CSSProperties}><i /></div>
       {state === "error" && (
         <div ref={result} tabIndex={-1} role="alert" className="rounded-2xl border border-bad/60 bg-bad/10 p-5 outline-none sm:col-span-2">
           <p className="font-bold">{problems[problem]}</p>

@@ -26,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${hedvig.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
         {/* photographs start with the lamp off only when a script is there to switch it on */}
-        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
+        <script dangerouslySetInnerHTML={{ __html: '(function(c){c.add("js");try{if(localStorage.getItem("motion")!=="off"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("motion")}catch(e){}addEventListener("error",function(e){if(e.target&&e.target.tagName==="SCRIPT")c.remove("motion")},!0)})(document.documentElement.classList)' }} />
       </head>
       <body>
         <a href="#main" className="btn btn-primary fixed left-4 top-3 z-[70] -translate-y-24 focus:translate-y-0">Skip to content</a>

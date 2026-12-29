@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { motionOn } from "@/components/motion/motion";
 import { Clock, ClockContext, clamp, useClockEffect } from "./clock";
 import { lead, stages } from "./convert";
 
@@ -9,7 +10,7 @@ export function Beat({ a, b, h, className = "", children }: { a: number; b: numb
   const clock = useMemo(() => new Clock(), []);
   const [near, setNear] = useState(false);
   useEffect(() => {
-    const el = ref.current!, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const el = ref.current!, still = !motionOn();
     // never longer than five seconds, so nothing moves for long beside the text
     clock.load(a, b, clamp((b - a) * 9, 1.8, 5), still ? 1 : 0);
     let raf = 0, last = 0;

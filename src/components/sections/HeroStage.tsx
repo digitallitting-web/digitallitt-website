@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useMotion } from "@/components/motion/motion";
 import film from "@/content/hero-film.json";
 import { menu } from "@/content/menu";
 
@@ -16,20 +17,20 @@ const { left, top, width, height } = film.region;
 export function HeroStage() {
   const video = useRef<HTMLVideoElement>(null), box = useRef<HTMLDivElement>(null);
   const [src, setSrc] = useState<string>();
-  const [paused, setPaused] = useState(false);
+  const on = useMotion();
 
   useEffect(() => {
     const net = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || net?.saveData || /2g|3g/.test(net?.effectiveType ?? "")) return;
+    if (!on || src || net?.saveData || /2g|3g/.test(net?.effectiveType ?? "")) return;
     const load = () => setTimeout(() => setSrc(innerWidth < 1024 ? "/scenes/hero-sm.mp4" : "/scenes/hero.mp4"), 350);
     if (document.readyState === "complete") { const t = load(); return () => clearTimeout(t); }
     addEventListener("load", load, { once: true });
     return () => removeEventListener("load", load);
-  }, []);
+  }, [on, src]);
 
   useEffect(() => {
     const v = video.current!;
-    if (!src) return;
+    if (!src || !on) return;
     let raf = 0;
     const tags = [...box.current!.querySelectorAll<HTMLElement>(".hero-label")];
     // the labels ride along with the objects they name
@@ -44,33 +45,23 @@ export function HeroStage() {
     };
     const seen = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(raf);
-      if (e.isIntersecting && !v.dataset.held) { v.play().then(() => (v.dataset.on = ""), () => {}); raf = requestAnimationFrame(follow); }
+      if (e.isIntersecting) { v.play().then(() => (v.dataset.on = ""), () => {}); raf = requestAnimationFrame(follow); }
       else v.pause();
     }, { threshold: 0.05 });
     seen.observe(v);
-    return () => { seen.disconnect(); cancelAnimationFrame(raf); };
-  }, [src]);
+    return () => { seen.disconnect(); cancelAnimationFrame(raf); v.pause(); };
+  }, [src, on]);
 
-  const toggle = () => {
-    const v = video.current!;
-    if (v.paused) { delete v.dataset.held; v.play().catch(() => {}); } else { v.dataset.held = "1"; v.pause(); }
-    setPaused(v.paused);
-  };
   return (
     <>
       <video ref={video} className="hero-film object-fill" style={{ left: `${left * 100}%`, top: `${top * 100}%`, width: `${width * 100}%`, height: `${height * 100}%` }} src={src} muted loop playsInline preload="auto" aria-hidden tabIndex={-1} onError={() => setSrc(undefined)} />
       <div ref={box} className="absolute inset-0 z-[1] hidden lg:block">
         <nav aria-label="Services in the picture">
-          {labels.map((l) => (
-            <Link key={l.slug} href={`/services/${l.slug}`} className="hero-label" style={{ left: `${l.at[0][0] * 100}%`, top: `${l.at[0][1] * 100}%` }}>{l.name}</Link>
+          {labels.map((l, i) => (
+            <Link key={l.slug} href={`/services/${l.slug}`} className="hero-label" style={{ left: `${l.at[0][0] * 100}%`, top: `${l.at[0][1] * 100}%`, "--i": i } as CSSProperties}>{l.name}</Link>
           ))}
         </nav>
       </div>
-      {src && (
-        <button type="button" onClick={toggle} className="glass hero-pause z-[2] hidden size-11 place-items-center rounded-full lg:grid" aria-label={paused ? "Play the film" : "Pause the film"}>
-          <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden>{paused ? <path d="M8 5v14l11-7z" /> : <path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" />}</svg>
-        </button>
-      )}
     </>
   );
 }

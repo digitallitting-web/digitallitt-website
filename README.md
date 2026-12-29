@@ -1,6 +1,6 @@
 # Digitallitt website
 
-The Digitallitt agency site: a one-screen-per-section homepage, thirteen structured service pages, an assistant that answers questions, and a WhatsApp hand-off. Built with Next.js (App Router), React, TypeScript, Tailwind CSS and GSAP.
+The Digitallitt agency site: a homepage where every service has its own animated screen, thirteen structured service pages, an assistant that answers questions, and a WhatsApp hand-off. Built with Next.js (App Router), React, TypeScript, Tailwind CSS and GSAP.
 
 ## Run it
 
@@ -43,8 +43,12 @@ Any host that runs Next.js with Node works. The form, the assistant and the What
 | `src/content/menu.ts` | The thirteen services in their four groups. Menus, the homepage and the footer read it |
 | `src/content/services.ts`, `service-details.ts`, `service-items.ts` | Everything on a service page, including its search title and description |
 | `src/content/faqs.ts` | General questions, shown on the homepage and used by the assistant |
+| `src/content/segments.ts` | Headline and text of each service screen on the homepage, and the wishes in the service finder |
 | `src/content/scenes.ts` | Image descriptions |
 | `src/content/work.ts`, `insights.ts` | Portfolio and articles |
+| `src/components/segments` | The thirteen service screens. One file in `pieces` for each animation |
+| `src/components/plan` | The service finder ("What would you like to happen?") and the photo panels on the services page |
+| `src/components/motion` | The switch for all motion, the shared animation clock, and the section guide at the left edge |
 | `src/components/scene` | The photographs, the lamp that switches on, and the moving details on top |
 | `src/components/interfaces` | Example search results, phones, dashboards and CRM, written in HTML and CSS |
 | `src/components/assistant` | The assistant and the WhatsApp quick chat |
@@ -81,8 +85,11 @@ It only answers people who write first. `HUMAN` pauses it for that person, `STOP
 
 ## How the pages work
 
-- Each homepage section is sized to one screen on a laptop. Type and spacing scale with the window, and `.wrap` keeps the same margin on both sides at every width.
-- Every service has a photograph taken twice, with the lamp off and on. The lit one fades in when the picture is reached, and small HTML details move on top of it. With reduced motion everything is shown finished and still.
+- Each homepage section is sized to one screen on a laptop, and each service screen to about one screen on a phone. Type and spacing scale with the window, and `.wrap` keeps the same margin on both sides at every width.
+- Every service screen on the homepage plays its own animation when it arrives and stops when it leaves the window. Many react to the visitor: the lamp in Strategy, the four brands in Branding, the browser window in Website, the clock in Performance, the funnel in Conversion and the months in Analytics. The code for a screen is loaded shortly before it is needed.
+- The service finder lights the services that fit a wish, in working order. "Talk about this plan" ticks them in the enquiry form. A link such as `/contact?services=local-seo,website-design-development` does the same from anywhere, for example from an advert.
+- All motion hangs on one class, `motion`, on the page. It is left off for visitors who ask their device for less motion, and they or anyone else can switch it with the button in the guide or the footer. Without it every screen shows its finished picture.
+- Every service also has a photograph taken twice, with the lamp off and on. The lit one fades in when the picture is reached, and small HTML details move on top of it. With reduced motion everything is shown finished and still.
 - The page scrolls natively. On large screens the homepage settles gently on a section, and nothing blocks or replaces the scroll.
 - There is no WebGL. The rotating model on the homepage is a short film, loaded after the page and skipped for reduced motion and data saver.
 

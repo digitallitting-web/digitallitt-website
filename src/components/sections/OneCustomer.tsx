@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { SceneId } from "@/content/scenes";
+import type { CSSProperties } from "react";
+import { Act } from "@/components/motion/Act";
+import { Words } from "@/components/motion/Words";
 import { menuBySlug } from "@/content/menu";
 
 const steps: { when: string; what: string; text: string; slug: string }[] = [
@@ -15,18 +18,18 @@ const steps: { when: string; what: string; text: string; slug: string }[] = [
 /** Why the services belong together, told through one example customer. */
 export function OneCustomer() {
   return (
-    <section aria-labelledby="customer-title" className="screen bg-char">
+    <Act id="growth" labelledby="customer-title" name="Together" enter="lift" className="screen bg-char">
       <div className="wrap">
         <div className="grid items-end gap-x-12 gap-y-3 lg:grid-cols-[auto_minmax(0,40ch)] lg:justify-between">
-          <h2 id="customer-title" className="t-1 max-w-[17ch]">Follow one customer through the whole system.</h2>
-          <p className="lede lg:text-right">Each service hands over to the next. This is an example, not a client result.</p>
+          <h2 id="customer-title" className="t-1"><Words>Not Just Marketing.</Words> <span className="block"><Words from={3}>Complete Business Growth.</Words></span></h2>
+          <p className="lede rise lg:text-right">From building your brand to converting your customers, Digitallitt connects every part of your digital journey. Follow one invented customer through it.</p>
         </div>
         <ol className="relative mt-7 grid gap-y-3.5 sm:grid-cols-2 sm:gap-x-8 lg:mt-14 lg:grid-cols-6 lg:gap-x-5">
-          <span aria-hidden className="trail-line left-[4%] right-[8%] top-[clamp(3rem,5.2vw,4.75rem)] hidden h-0.5 lg:block" />
-          {steps.map((s) => {
+          <li aria-hidden className="trail left-[4%] right-[8%] top-[clamp(3rem,5.2vw,4.75rem)] hidden h-0.5 lg:block"><i className="base" /><i className="fill" /><i className="dot" /></li>
+          {steps.map((s, i) => {
             const m = menuBySlug(s.slug)!;
             return (
-              <li key={s.slug} className="group relative grid grid-cols-[4rem_1fr] items-center gap-x-4 lg:block">
+              <li key={s.slug} style={{ "--i": i } as CSSProperties} className="stepli group relative grid grid-cols-[4rem_1fr] items-center gap-x-4 lg:block">
                 <Image src={`/scenes/${m.scene as SceneId}.webp`} alt="" width={160} height={160} sizes="160px" className="relative size-16 rounded-full border-4 border-char object-cover object-bottom shadow-[0_0_0_2px_var(--color-violet)] transition-transform duration-500 group-hover:scale-105 lg:size-[clamp(6rem,10.4vw,9.5rem)]" />
                 <div className="lg:mt-5">
                   <p className="flex justify-between gap-3 text-[.85rem] font-semibold text-violet-lit"><span>{s.when}</span><span aria-hidden className="text-soft/80 lg:hidden">{m.short}</span></p>
@@ -39,6 +42,6 @@ export function OneCustomer() {
           })}
         </ol>
       </div>
-    </section>
+    </Act>
   );
 }

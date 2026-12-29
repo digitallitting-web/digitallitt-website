@@ -37,15 +37,15 @@ export function AssistantDock() {
   const close = () => { setOpen(false); from.current?.focus({ preventScroll: true }); };
   return (
     <aside aria-label="Quick help" className="print:hidden">
-      <div className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,calc(var(--gutter)-4.5rem))] z-40 flex flex-col items-end gap-2.5 sm:flex-row sm:items-center transition-[opacity,visibility,translate] duration-300 focus-within:translate-x-0 ${open ? "invisible opacity-0" : aside ? "translate-x-24" : ""}`}>
+      <div className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,calc(var(--gutter)-4.5rem))] z-40 flex flex-col items-end gap-2.5 sm:max-lg:flex-row sm:max-lg:items-center xl:flex-row xl:items-center lg:max-xl:right-[.6rem] transition-[opacity,visibility,translate] duration-300 focus-within:translate-x-0 ${open ? "invisible opacity-0" : aside ? "translate-x-24" : ""}`}>
         {wa && (
-          <button type="button" onClick={() => show("whatsapp")} className="grid size-12 place-items-center rounded-full bg-[#25d366] sm:size-[3.25rem] text-[#06281a] shadow-[0_8px_30px_rgb(0_0_0/.45)] transition-transform hover:scale-105" aria-label="Chat on WhatsApp">
+          <button type="button" onClick={() => show("whatsapp")} className="grid size-12 place-items-center rounded-full bg-[#25d366] sm:max-lg:size-[3.25rem] xl:size-[3.25rem] text-[#06281a] shadow-[0_8px_30px_rgb(0_0_0/.45)] transition-transform hover:scale-105" aria-label="Chat on WhatsApp">
             <WhatsAppIcon className="size-[1.6rem]" />
           </button>
         )}
-        <button type="button" onClick={() => show("chat")} className="flex h-12 min-w-12 items-center justify-center gap-2.5 rounded-full bg-[#5b34e0] font-bold sm:h-[3.25rem] sm:pl-4 sm:pr-5 text-white shadow-[0_8px_30px_rgb(0_0_0/.45)] transition-colors hover:bg-[#6d47f0]">
+        <button type="button" onClick={() => show("chat")} className="flex h-12 min-w-12 items-center justify-center gap-2.5 rounded-full bg-[#5b34e0] font-bold sm:max-lg:h-[3.25rem] sm:max-lg:pl-4 sm:max-lg:pr-5 xl:h-[3.25rem] xl:pl-4 xl:pr-5 text-white shadow-[0_8px_30px_rgb(0_0_0/.45)] transition-colors hover:bg-[#6d47f0]">
           <svg viewBox="0 0 24 24" className="size-[1.35rem]" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" strokeLinecap="round" aria-hidden><path d="M4 5.5h16v11h-8.5L7 20v-3.5H4z" /><path d="M8 9.5h8M8 12.7h5" /></svg>
-          <span className="max-sm:sr-only">Ask us</span>
+          <span className="max-sm:sr-only lg:max-xl:sr-only">Ask us</span>
         </button>
       </div>
       {request && <Panel request={request} open={open} onClose={close} />}

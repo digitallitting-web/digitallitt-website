@@ -1,13 +1,16 @@
-import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import { Act } from "@/components/motion/Act";
+import { Words } from "@/components/motion/Words";
 import { projects, type Project } from "@/content/work";
 import { Arrow } from "@/components/ui/Arrow";
+import { WorkPreview } from "./WorkPreview";
 
-export function ProjectTile({ p, h: H = "h3", sizes, priority, small, className = "aspect-[4/3]" }: { p: Project; h?: "h2" | "h3"; sizes: string; priority?: boolean; /** title only on phones */ small?: boolean; className?: string }) {
+export function ProjectTile({ p, h: H = "h3", sizes, priority, small, i = 0, className = "aspect-[4/3]" }: { p: Project; h?: "h2" | "h3"; sizes: string; priority?: boolean; /** title only on phones */ small?: boolean; /** place in the row, for the order in which curtains open */ i?: number; className?: string }) {
   return (
     <article className="group relative flex h-full flex-col">
-      <div className={`relative overflow-hidden rounded-2xl bg-char-2 ${className}`}>
-        <Image src={p.cover} alt={p.coverAlt} fill sizes={sizes} priority={priority} className="object-cover transition-[scale] duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.035]" />
+      <div className={`curtain relative ${className}`} style={{ "--i": i } as CSSProperties}>
+        <WorkPreview cover={p.cover} alt={p.coverAlt} reveal={p.gallery[0].src} at={p.gallery[0].at} sizes={sizes} priority={priority} className="size-full" />
       </div>
       <div className="mt-3.5 flex items-start justify-between gap-5">
         <div>
@@ -24,19 +27,19 @@ export const DemonstrationNote = ({ className = "" }: { className?: string }) =>
 export function SelectedWork() {
   const [first, ...rest] = projects;
   return (
-    <section aria-labelledby="work-title" className="screen">
+    <Act id="work" labelledby="work-title" name="Our work" enter="sheet" className="screen bg-obsidian">
       <div className="wrap">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-x-12 gap-y-2 lg:mb-7">
-          <h2 id="work-title" className="t-1">Selected Work</h2>
+          <h2 id="work-title" className="t-1"><Words>Selected Work</Words></h2>
           <p className="lede max-w-[52ch] md:text-right">{projects.every((p) => p.demonstration) && "Demonstrations for an invented shop, not client results. "}<Link href="/work" className="link whitespace-nowrap !text-soft">See all work</Link></p>
         </div>
         <div className="grid gap-x-7 gap-y-6 lg:grid-cols-[1.62fr_1fr]">
           <ProjectTile p={first} sizes="(min-width: 1024px) 52vw, 88vw" className="aspect-[3/2] lg:aspect-auto lg:h-full lg:min-h-0" />
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-7 lg:grid-cols-1 lg:gap-y-6">
-            {rest.slice(0, 2).map((p) => <ProjectTile key={p.slug} p={p} small sizes="(min-width: 1024px) 32vw, 44vw" className="aspect-[16/10] lg:aspect-auto lg:h-[min(20svh,14rem)]" />)}
+            {rest.slice(0, 2).map((p, i) => <ProjectTile key={p.slug} p={p} i={i + 1} small sizes="(min-width: 1024px) 32vw, 44vw" className="aspect-[16/10] lg:aspect-auto lg:h-[min(20svh,14rem)]" />)}
           </div>
         </div>
       </div>
-    </section>
+    </Act>
   );
 }

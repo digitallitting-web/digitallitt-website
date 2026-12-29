@@ -1,12 +1,13 @@
 "use client";
 import { useEffect, useRef, type ReactNode } from "react";
+import { motionOn } from "@/components/motion/motion";
 
 /** Switches the lamps on, one photograph after another, when the set comes into view. Small animations run only while it is visible. */
 export function Lights({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current!, tiles = [...el.querySelectorAll<HTMLElement>(".tile")];
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = !motionOn();
     const timers: ReturnType<typeof setTimeout>[] = [];
     // each photograph watches for itself, so on a phone the lower ones wait until they are reached
     const lamps = new IntersectionObserver((es) => {

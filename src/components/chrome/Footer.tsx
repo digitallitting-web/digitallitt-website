@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site, whatsappLink } from "@/config/site";
 import { byGroup, groups } from "@/content/services";
 import { AskButton } from "@/components/assistant/AskButton";
+import { MotionSwitch } from "@/components/motion/MotionSwitch";
 import { ConsentButton } from "./Consent";
 import { Wordmark } from "./Wordmark";
 
@@ -42,6 +43,7 @@ export function Footer() {
           {[["About", "/about"], ["Our Work", "/work"], ["Insights", "/insights"], ["Privacy", "/privacy"]].map(([l, h]) => (
             <li key={h}><Link href={h} className="inline-block py-2 hover:text-white">{l}</Link></li>
           ))}
+          <li><MotionSwitch label className="inline-flex min-h-9 items-center gap-2 font-semibold hover:text-white" /></li>
           {site.gaId && <li><ConsentButton /></li>}
           {social.map(([n, u]) => (
             <li key={n}><a href={u} rel="noopener" className="inline-block py-2 hover:text-white">{n}</a></li>
