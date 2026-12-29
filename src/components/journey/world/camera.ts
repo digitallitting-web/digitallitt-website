@@ -1,6 +1,5 @@
 import * as THREE from "three";
-import { chapters } from "@/content/chapters";
-import { clamp, ease, mix } from "../clock";
+import { clamp, mix } from "../clock";
 
 /** t, position, look-at, vertical fov, shift (how far the picture moves right to make room for the copy, in screen widths) */
 type Key = [t: number, x: number, y: number, z: number, lx: number, ly: number, lz: number, fov: number, shift: number];
@@ -20,8 +19,8 @@ const street1: Key[] = [
   [1.24, 7.6, 1.8, 9.6, 8.3, 1.95, -2, 36, 0.14],
   [1.4, 8.4, 1.75, 2.6, 8.5, 1.85, -8, 40, 0.13],
   [1.56, 8.0, 1.9, -2.2, 8.5, 1.95, -12, 42, 0.13],
-  [1.74, 7.7, 2.05, -4.2, 8.4, 2.05, -12.9, 41, 0.13],
-  [1.9, 8.2, 2.18, -6.3, 8.45, 2.18, -12.9, 38, 0.1],
+  [1.72, 8.0, 2.05, -3.5, 8.45, 2.05, -12.9, 41, 0.15],
+  [1.88, 8.5, 2.1, -3.8, 8.5, 2.12, -12.9, 41, 0.155],
   [2.0, 8.5, 2.2, -10.4, 8.5, 2.2, -12.9, 36, 0],
 ];
 
@@ -47,7 +46,7 @@ const hall: Key[] = [
   v(5.3, Z.site, 14, -3.8, 1.2, 0.4, 0),
   v(5.5, Z.site, 13.2, -3.0, 0.8, 0.2, 0),
   v(5.68, Z.site, 12.4, 0, 0.2, 0, 0),
-  v(5.9, Z.site, 13.4, 0.9, 0.7, 0, -0.1),
+  v(5.9, Z.site, 14.4, 0.5, 0.6, 0, -0.1, 0.175),
   v(6.05, Z.studio, 13.6, -0.6, 0.6, 0, 0),
   v(6.3, Z.studio, 12.6, 0.4, 0.4, 0, 0),
   v(6.5, Z.studio, 12.6, 9.6, 0.3, 10, 0),
@@ -63,17 +62,17 @@ const hall: Key[] = [
   v(9.05, Z.ads, 13.4, 0, 0.2, 0, 0),
   v(9.34, Z.ads, 13.6, 0.6, 1.4, 0, -0.1),
   v(9.52, Z.ads, 13.2, 0.2, 0.9, 0, 0),
-  v(9.9, Z.ads, 11.8, 0, 0.3, 0, 0),
+  v(9.9, Z.ads, 12.8, 0, 0.3, 0, 0.1),
   v(10.04, Z.cro, 13.4, 0, 0.3, 0, 0),
   v(10.5, Z.cro, 12.8, 0.6, 0.6, 0, 0),
-  v(10.9, Z.cro, 12, 0, 0.2, 0, 0),
+  v(10.9, Z.cro, 13.8, 0, 0.3, 0, 0.2, 0.15),
   v(11.04, Z.form, 12.6, 0, 0.2, 0, 0),
   v(11.5, Z.form, 11.4, 0.2, 0.1, 0, 0),
   v(11.66, Z.form, 8.5, 0.4, 1.1, 0, 0.3),
   v(11.84, Z.form - 14, 9.5, 0.6, 1.4, 0, 0.2),
   v(12.04, Z.crm, 14, 0.2, 0.6, 0, 0.2),
   v(12.4, Z.crm, 13.2, -0.3, 0.3, 0, 0),
-  v(12.9, Z.crm, 12.6, 0.2, 0.3, 0, 0),
+  v(12.9, Z.crm, 13.8, 0.2, 0.3, 0, 0.1),
   v(13.04, Z.data, 15, 0, 0.8, 0, 0),
   v(13.36, Z.data, 13.4, -0.3, 0.4, 0, 0),
   v(13.56, Z.data, 13.2, 7.4, 0.3, 7.8, 0),
@@ -139,7 +138,3 @@ export function driveCamera(cam: THREE.PerspectiveCamera, t: number, w: number, 
   cam.updateProjectionMatrix();
   cam.updateMatrixWorld();
 }
-
-/** total scroll length, used by the progress line and the chapter navigation */
-export const total = chapters.reduce((a, c) => a + c.length, 0);
-export { ease };

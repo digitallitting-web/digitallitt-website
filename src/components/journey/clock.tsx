@@ -3,18 +3,27 @@ import gsap from "gsap";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, type RefObject } from "react";
 
 /**
- * One number drives the whole journey: `t`, measured in chapters (4.5 = halfway through chapter five).
- * Every animation is a pure function of it, which is what makes the film play backwards as cleanly as forwards.
+ * One number drives every scene: `t`, measured in chapters (4.5 = halfway through chapter five). Every animation is a pure
+ * function of it. A section loads its part of the clock with `load` and plays it in real time; scrolling never moves it.
  */
 type Cue = { from: number; to: number; tl: gsap.core.Timeline; at: number };
+export type PlayState = "ready" | "playing" | "paused" | "done";
+
+/** constant speed with a soft start and a softer landing, so people walk at an even pace */
+const IN = 0.08, OUT = 0.2, V = 1 / (1 - (IN + OUT) / 2);
+const pace = (u: number) => (u < IN ? (V * u * u) / (2 * IN) : u < 1 - OUT ? V * (u - IN / 2) : 1 - (V * (1 - u) * (1 - u)) / (2 * OUT));
 
 export class Clock {
   t = 0;
-  target = 0;
-  /** chapters per second, smoothed; used for walk cycles and idle blending */
+  /** chapters per second, smoothed */
   speed = 0;
+  state: PlayState = "ready";
+  /** how much of the loaded part has played, 0..1 */
+  played = 0;
+  private part = { from: 0, to: 0, seconds: 1 };
   private cues = new Set<Cue>();
   private subs = new Set<(t: number) => void>();
+  private watchers = new Set<() => void>();
 
   addCue(from: number, to: number, tl: gsap.core.Timeline) {
     const cue: Cue = { from, to, tl, at: -1 };
@@ -27,41 +36,57 @@ export class Clock {
     fn(this.t);
     return () => void this.subs.delete(fn);
   }
+  /** called whenever playback starts, stops or finishes */
+  watch = (fn: () => void) => {
+    this.watchers.add(fn);
+    return () => void this.watchers.delete(fn);
+  };
   private run(c: Cue) {
     const p = Math.min(1, Math.max(0, (this.t - c.from) / (c.to - c.from)));
     if (p === c.at) return;
     c.at = p;
     c.tl.progress(p);
   }
-  private flush() {
-    this.cues.forEach((c) => this.run(c));
-    this.subs.forEach((f) => f(this.t));
+  private become(s: PlayState) {
+    if (s === this.state) return;
+    this.state = s;
+    this.watchers.forEach((f) => f());
   }
   set(t: number) {
     if (t === this.t) return;
-    this.t = this.target = t;
-    this.flush();
+    this.t = t;
+    this.cues.forEach((c) => this.run(c));
+    this.subs.forEach((f) => f(t));
   }
-  /** ease towards the scroll target; long jumps land quickly instead of replaying the film */
+  /** stands at `played` of the way through a part, without playing it yet */
+  load(from: number, to: number, seconds: number, played = 0) {
+    this.part = { from, to, seconds };
+    this.played = played;
+    this.speed = 0;
+    this.set(from + (to - from) * pace(played));
+    this.become(played >= 1 ? "done" : "ready");
+  }
+  play() {
+    if (this.state !== "done") this.become("playing");
+  }
+  toggle() {
+    if (this.state === "done") this.played = 0;
+    this.become(this.state === "playing" ? "paused" : "playing");
+  }
   tick(dt: number) {
-    const d = this.target - this.t;
-    if (Math.abs(d) < 0.0002) {
-      this.speed *= Math.exp(-dt * 8);
-      if (d !== 0) {
-        this.t = this.target;
-        this.flush();
-      }
-      return;
-    }
     const before = this.t;
-    this.t = Math.abs(d) > 1.6 ? this.target - Math.sign(d) * 0.35 : this.t + d * (1 - Math.exp(-dt * 7));
-    this.speed += ((this.t - before) / Math.max(dt, 0.001) - this.speed) * (1 - Math.exp(-dt * 10));
-    this.flush();
+    if (this.state === "playing") {
+      const { from, to, seconds } = this.part;
+      this.played = Math.min(1, this.played + dt / seconds);
+      this.set(from + (to - from) * pace(this.played));
+      if (this.played >= 1) this.become("done");
+    }
+    this.speed += (Math.max(0, this.t - before) / Math.max(dt, 0.001) - this.speed) * (1 - Math.exp(-dt * 10));
   }
 }
 
 export const journey = new Clock();
-// lets tests and the browser console jump to any moment: __journey.set(4.5)
+// lets tests and the browser console jump to any moment of the section on screen: __journey.set(4.5)
 if (typeof window !== "undefined" && (process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_JOURNEY_DEBUG)) (window as unknown as { __journey: Clock }).__journey = journey;
 export const ClockContext = createContext<Clock>(journey);
 export const useClock = () => useContext(ClockContext);

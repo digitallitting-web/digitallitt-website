@@ -446,7 +446,7 @@ function Lead() {
         const k = step(t, 11.54, 11.62);
         pose(o, p.x, p.y, p.z, 0, Math.sin(ramp(t, 11.6, 12.0) * Math.PI) * -0.35, 0, mix(0.7, 1, k) * mix(1, 0.44, step(t, 11.98, 12.08)) * (1 - step(t, 12.08, 12.11)));
       }}>
-        <mesh position-z={-0.05}><boxGeometry args={[3.78, 2.32, 0.07]} /><primitive object={glow} attach="material" /></mesh>
+        <mesh position-z={-0.05}><boxGeometry args={[3.58, 2.12, 0.07]} /><primitive object={glow} attach="material" /></mesh>
         <Hole id="lead" w={3.7} range={[11.52, 12.12]} open={(t) => step(t, 11.54, 11.61)} />
       </Rig>
       {gates.map((z, i) => (

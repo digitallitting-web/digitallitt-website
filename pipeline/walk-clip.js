@@ -19,13 +19,13 @@ const centre = (t) => { const k = [[1.05, 0.7], [1.2, 0.71], [1.4, 0.7], [1.55, 
   await p.addInitScript(() => { const real = performance.now.bind(performance); performance.now = () => window.__vt ?? real(); });
   await p.goto(`${base}/?experience=full&quality=1`, { waitUntil: "domcontentloaded" });
   await p.waitForSelector("#journey[data-ready]", { timeout: 180000 });
-  await p.addStyleTag({ content: "header,.j-copy,.j-intro,.j-nav,.j-skip,.j-scrim,nextjs-portal{display:none!important}" });
+  await p.addStyleTag({ content: "header,.j-copy,.j-intro,.j-hud,.j-scrim,nextjs-portal{display:none!important}" });
   const [a, z] = range.split(",").map(Number);
   for (let f = a; f <= z; f++) {
     const t = at(f);
     await p.evaluate(async ({ t, now }) => {
       window.__vt = now;
-      const j = window.__journey; j.tick = () => {}; j.target = t; j.set(t);
+      const j = window.__journey; j.tick = () => {}; j.set(t);
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))));
     }, { t, now: 100000 + (f * 1000) / FPS });
     const x = Math.round(Math.min(704, Math.max(0, centre(t) * 1280 - 288)));

@@ -51,7 +51,7 @@ export function Ecosystem() {
     if (focus) map.current?.querySelectorAll<HTMLButtonElement>("[role=tab]")[i].focus();
   };
   return (
-    <section id="ecosystem" aria-labelledby="ecosystem-title" className="relative overflow-x-clip bg-obsidian py-24 lg:py-32">
+    <section id="ecosystem" aria-labelledby="ecosystem-title" className="relative scroll-mt-[calc(-1*var(--header)-1rem)] overflow-x-clip bg-obsidian py-24 lg:py-32">
       <div className="wrap">
         <div className="grid gap-x-12 gap-y-5 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <h2 id="ecosystem-title" className="t-1">Our Digital Ecosystem</h2>

@@ -14,32 +14,34 @@ import { Clock, ClockContext, clamp, useClockEffect } from "../clock";
 
 /**
  * The journey for phones, tablets, reduced motion and browsers without WebGL.
- * Each beat owns a small clock that runs from `a` to `b` while the element crosses the screen, so the same interfaces
- * play here at their natural size, without a 3D scene behind them.
+ * Each beat owns a small clock and plays once, from `a` to `b`, when the element comes into view, so the same interfaces
+ * run here at their natural size, without a 3D scene behind them. Nothing is tied to the scroll position.
  */
 export function Beat({ a, b, h, className = "", children }: { a: number; b: number; h?: number | string; className?: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const clock = useMemo(() => { const c = new Clock(); c.set(a); return c; }, [a]);
+  const clock = useMemo(() => new Clock(), []);
   const [near, setNear] = useState(false);
   useEffect(() => {
-    const el = ref.current!;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) clock.set(b);
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0, on = false;
-    const run = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect(), vh = innerHeight;
-      const p = clamp((vh * 0.86 - r.top) / (Math.min(r.height, vh * 0.9) * 0.55 + vh * 0.3));
-      clock.set(a + (b - a) * p);
+    const el = ref.current!, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // never longer than five seconds, so nothing moves for long beside the text
+    clock.load(a, b, clamp((b - a) * 9, 1.8, 5), still ? 1 : 0);
+    let raf = 0, last = 0;
+    const run = (now: number) => {
+      clock.tick(Math.min(0.05, (now - last) / 1000));
+      last = now;
+      raf = clock.state === "playing" ? requestAnimationFrame(run) : 0;
     };
-    const kick = () => { if (!still) raf ||= requestAnimationFrame(run); };
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) setNear(true);
-      if (e.isIntersecting && !on) { on = true; addEventListener("scroll", kick, { passive: true }); kick(); }
-      else if (!e.isIntersecting && on) { on = false; removeEventListener("scroll", kick); kick(); }
-    }, { rootMargin: "60% 0px" });
-    io.observe(el);
-    return () => { io.disconnect(); removeEventListener("scroll", kick); cancelAnimationFrame(raf); };
+    const mount = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); mount.disconnect(); } }, { rootMargin: "60% 0px" });
+    const start = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      start.disconnect();
+      clock.play();
+      last = performance.now();
+      raf = requestAnimationFrame(run);
+    }, { rootMargin: "0px 0px -18% 0px", threshold: 0.2 });
+    mount.observe(el);
+    if (!still) start.observe(el);
+    return () => { mount.disconnect(); start.disconnect(); cancelAnimationFrame(raf); };
   }, [a, b, clock]);
   return <div ref={ref} aria-hidden className={className} style={{ height: h }}><ClockContext.Provider value={clock}>{near && children}</ClockContext.Provider></div>;
 }
@@ -71,7 +73,7 @@ export const Row = ({ children, label }: { children: ReactNode; label: string })
   <div role="group" aria-label={label} tabIndex={0} className="-mx-[var(--gutter)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--gutter)] pb-3 [scrollbar-width:none] [&>*]:shrink-0 [&>*]:snap-center">{children}</div>
 );
 
-/** the lead steps down the pipeline as you scroll */
+/** the lead steps down the pipeline */
 export function Pipeline() {
   const ref = useRef<HTMLOListElement>(null);
   useClockEffect((t) => {

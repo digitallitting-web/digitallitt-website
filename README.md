@@ -1,6 +1,6 @@
 # Digitallitt website
 
-An immersive agency site built with Next.js (App Router), React, TypeScript, Tailwind CSS, Three.js, React Three Fiber, GSAP ScrollTrigger and Lenis.
+An immersive agency site built with Next.js (App Router), React, TypeScript, Tailwind CSS, Three.js, React Three Fiber, GSAP and Lenis.
 
 ## Run it
 
@@ -40,7 +40,7 @@ Any host that runs Next.js with Node works. The enquiry form needs the server ro
 | Path | What it holds |
 | --- | --- |
 | `src/config/site.ts` | Agency details, and the demonstration business used in every interface |
-| `src/content/chapters.ts` | The fifteen chapters: copy, scroll length, description for screen readers |
+| `src/content/chapters.ts` | The fifteen chapters: copy, what each one plays and for how long, description for screen readers |
 | `src/content/services.ts` | Service pages, menu groups and the ecosystem map |
 | `src/content/work.ts`, `insights.ts` | Portfolio and articles |
 | `src/components/journey` | The homepage story |
@@ -50,9 +50,15 @@ Any host that runs Next.js with Node works. The enquiry form needs the server ro
 
 ## How the journey works
 
-There is one clock. `journey.t` runs from 0 to 15, where the whole number is the chapter and the fraction is the position inside it. Scrolling sets the clock, and the camera, the people, the light and every interface are calculated from it. That is why scrolling back plays everything in reverse, and why any moment can be reproduced.
+The homepage opens with sixteen full-screen sections: the headline, then one for each chapter. They scroll like any other page. When a section comes into view its scene plays by itself, once, and rests on its last picture. Scrolling never drives the animation. A round button beside Skip Experience pauses the scene or plays it again.
 
-- `scroll.ts` turns scroll position into chapter time, using each chapter's `length` in screen heights.
+All sections share one 3D stage, because a browser cannot run fifteen of them. The stage stands inside the section being read. When the next one comes up, the finished picture stays behind and the stage moves on.
+
+There is one clock. `journey.t` runs from 0 to 15, where the whole number is the chapter and the fraction is the position inside it. The camera, the people, the light and every interface are calculated from it, so any moment can be reproduced.
+
+- `clock.tsx` plays a part of the clock in real time. `play: [from, to, seconds]` in `chapters.ts` says which part each section plays and how long it takes.
+- `deck.ts` moves the stage from section to section and leaves the finished pictures behind.
+- `scroll.ts` lists the sections, goes to one, and finishes a scroll that has nearly arrived. It only continues in the direction the visitor was already going, and any new input takes over.
 - `world/camera.ts` holds the camera keyframes: time, position, target, field of view, and how far the picture shifts to leave room for the copy.
 - `world/Stations.tsx` places the objects of each chapter.
 - `screens.tsx` lists every interface shown in 3D, with its pixel size and the times when it is mounted.
@@ -61,14 +67,14 @@ There is one clock. `journey.t` runs from 0 to 15, where the whole number is the
 
 **To change the copy or pace of a chapter,** edit `chapters.ts`. **To change the demonstration business,** edit `demo` in `site.ts`. The signs and packaging are part of the 3D models, so a different name there means running the pipeline again.
 
-In development, type `__journey.set(6.5)` in the browser console to jump to a moment.
+In development, type `__journey.set(6.5)` in the browser console to jump to a moment of the section on screen.
 
 ### Three versions of one story
 
 | Version | Who gets it |
 | --- | --- |
 | Cinematic 3D | Landscape screens from 1024px with WebGL 2, at least 4 GB of memory, and motion allowed |
-| Light | Phones, tablets in portrait, data saver, reduced motion, and anything without WebGL. It has its own layouts in `journey/lite`, using the same interfaces at reading size |
+| Light | Phones, tablets in portrait, data saver, reduced motion, and anything without WebGL. It has its own layouts in `journey/lite`, using the same interfaces at reading size. Each one plays once when it comes into view |
 | Static | Reduced motion gets the light version with every interface in its finished state |
 
 If the 3D scene fails to load or the graphics context is lost, the page switches to the light version. Visitors can change version from the footer. For testing, add `?experience=light` or `?experience=full`, and `?quality=0`, `1` or `2` to fix the graphics quality, which otherwise adapts to the frame rate.

@@ -97,12 +97,9 @@ p { text-wrap: pretty; }
 
 /* ---------- the journey ----------
    One set of markup, two layouts. html[data-cinematic] is set before first paint by src/components/journey/mode.ts. */
-.j-view { position: relative; }
-.j-track { display: none; }
-.j-stage { position: absolute; inset: 0 0 auto; height: 100svh; overflow: hidden; background: var(--color-obsidian); }
-.j-stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(7 7 11 / .55), transparent 34%, transparent 55%, rgb(7 7 11 / .5) 65%, rgb(7 7 11 / .86) 74%, var(--color-obsidian)); }
-@media (min-width: 700px) and (max-aspect-ratio: 1/1) { .j-stage::after { background: linear-gradient(180deg, rgb(7 7 11 / .55), transparent 30%, transparent 70%, rgb(7 7 11 / .84) 87%, var(--color-obsidian)); } }
-.j-scrim { display: none; }
+.j-poster { position: absolute; inset: 0 0 auto; height: 100svh; overflow: hidden; background: var(--color-obsidian); }
+.j-poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(7 7 11 / .55), transparent 34%, transparent 55%, rgb(7 7 11 / .5) 65%, rgb(7 7 11 / .86) 74%, var(--color-obsidian)); }
+@media (min-width: 700px) and (max-aspect-ratio: 1/1) { .j-poster::after { background: linear-gradient(180deg, rgb(7 7 11 / .55), transparent 30%, transparent 70%, rgb(7 7 11 / .84) 87%, var(--color-obsidian)); } }
 .j-chapter { position: relative; display: grid; gap: 2.25rem; padding: 4.5rem var(--gutter) 3.5rem; max-width: 46rem; margin-inline: auto; }
 .j-copy { display: flex; flex-direction: column; gap: .9rem; }
 .j-copy > .link { margin-top: .25rem; }
@@ -124,25 +121,39 @@ p { text-wrap: pretty; }
   html:not([data-cinematic]) .j-finale .t-chapter { max-width: none; }
 }
 
-html[data-cinematic] .j-view { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-html[data-cinematic] .j-track { display: block; }
-html[data-cinematic] .j-stage { height: 100%; }
-html[data-cinematic] .j-stage::after { content: none; }
-html[data-cinematic] .j-canvas { opacity: 0; transition: opacity 1.1s ease; }
-html[data-cinematic] [data-ready] .j-canvas { opacity: 1; }
+/* 3D: every section fills the screen and scrolls like a page. One stage stands in the section being read (deck.ts). */
+html[data-cinematic] #journey { background: var(--color-obsidian); }
+html[data-cinematic] .j-poster { height: 100vh; }
+html[data-cinematic] .j-poster::after { content: none; }
+.j-stage, .j-still { position: absolute; inset: 0 0 auto; height: 100vh; overflow: hidden; }
+.j-still { pointer-events: none; }
+.j-still > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.j-canvas { opacity: 0; transition: opacity 1.1s ease; background: var(--color-obsidian); }
+[data-ready] .j-canvas { opacity: 1; }
 .j-screens { isolation: isolate; }
-html[data-cinematic] .j-screens[data-moving] > * { will-change: transform; }
-html[data-cinematic] .j-scrim { display: block; position: absolute; inset: 0; opacity: 1; pointer-events: none; background: linear-gradient(180deg, rgb(7 7 11 / .62), transparent 13%), linear-gradient(90deg, rgb(7 7 11 / var(--scrim, 0)) 6%, rgb(7 7 11 / calc(var(--scrim, 0) * .8)) 26%, transparent 46%); }
-html[data-cinematic] .j-chapter { position: absolute; inset: 0; display: block; padding: 0; max-width: none; pointer-events: none; }
+.j-screens[data-moving] > * { will-change: transform; }
+.j-scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(7 7 11 / .72), transparent 14%, transparent 88%, rgb(7 7 11 / .8)), linear-gradient(90deg, rgb(7 7 11 / var(--scrim, 0)) 6%, rgb(7 7 11 / calc(var(--scrim, 0) * .8)) 26%, transparent 46%); }
+html[data-cinematic] .j-chapter { display: block; height: 100vh; padding: 0; max-width: none; scroll-margin-top: calc(-1 * (var(--header) + 1rem)); }
+html[data-cinematic] #physical-business { height: 200vh; padding: 0; }
 html[data-cinematic] .j-visual { display: none; }
-html[data-cinematic] .j-copy { position: absolute; left: var(--gutter); top: 50%; width: min(26.5vw, 32rem); margin-top: -.5rem; translate: 0 -50%; opacity: 0; pointer-events: none; }
+html[data-cinematic] .j-copy { position: absolute; left: var(--gutter); top: 50%; width: min(26.5vw, 32rem); margin-top: -.5rem; translate: 0 -50%; }
+html[data-cinematic] #physical-business .j-copy { top: 75%; }
+html[data-cinematic] .j-copy > * { opacity: 0; translate: 0 2.2rem; transition: opacity .8s var(--ease-out-soft), translate .9s var(--ease-out-soft); }
+html[data-cinematic] .j-copy[data-in] > * { opacity: 1; translate: 0 0; }
+html[data-cinematic] .j-copy > :nth-child(2) { transition-delay: .07s; }
+html[data-cinematic] .j-copy > :nth-child(3) { transition-delay: .14s; }
+html[data-cinematic] .j-copy > :nth-child(4) { transition-delay: .21s; }
+html[data-cinematic] .j-copy > :nth-child(n + 5) { transition-delay: .28s; }
 html[data-cinematic] .j-copy .t-chapter { font-size: clamp(2rem, 3.05vw, 4rem); }
 html[data-cinematic] .j-finale .j-copy { left: 50%; top: auto; bottom: 5.5vh; translate: -50% 0; width: min(80vw, 62rem); gap: .6rem; }
-html[data-cinematic] .j-finale::before { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(0deg, rgb(7 7 11 / .9) 30%, transparent); pointer-events: none; opacity: var(--fin, 0); }
+html[data-cinematic] .j-finale::before { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(0deg, rgb(7 7 11 / .9) 30%, transparent); pointer-events: none; }
+.j-rail { position: absolute; inset: 0; pointer-events: none; }
+.j-hud { position: sticky; top: 0; height: 100vh; }
+.j-hud > * { pointer-events: auto; }
 html[data-cinematic] .j-finale .j-copy .t-chapter { font-size: clamp(2.2rem, 4vw, 4.2rem); }
-html[data-cinematic] .j-intro { position: absolute; inset: 0; min-height: 0; padding: calc(var(--header) + 2.6vh) var(--gutter) 5.5vh; pointer-events: auto; }
+html[data-cinematic] .j-intro { position: absolute; inset: 0 0 auto; height: 100vh; min-height: 0; padding: calc(var(--header) + 2.6vh) var(--gutter) 5.5vh; }
 html[data-cinematic] .j-intro .t-hero { font-size: clamp(3rem, 5vw, 6.2rem); }
-html[data-cinematic] .j-intro-foot { position: absolute; inset: auto 13.2rem 5.2vh var(--gutter); display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; padding: 0; }
+html[data-cinematic] .j-intro-foot { position: absolute; inset: auto 17.2rem 5.2vh var(--gutter); display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; padding: 0; }
 html[data-cinematic] .j-intro-foot .btn-ghost { display: none; }
 
 html[data-cinematic] .j-intro::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; z-index: -1; background: linear-gradient(0deg, rgb(7 7 11 / .85), transparent); }
@@ -165,7 +176,8 @@ html[data-cinematic] .j-cue { display: flex; flex-direction: column; align-items
 .j-nav:hover .j-stop-label, .j-nav:focus-within .j-stop-label { opacity: 1; translate: 0 0; }
 .j-stop[aria-current] .j-stop-label { color: #fff; }
 .j-skip { position: absolute; z-index: 20; right: 1.35rem; bottom: 5.2vh; min-height: 3.25rem; display: flex; align-items: center; padding: 0 1.3rem; border-radius: 99px; background: rgb(12 12 18 / .82); border: 1px solid rgb(236 234 243 / .2); font-weight: 700; color: var(--color-soft); transition: border-color .2s; }
-.j-skip:hover { border-color: rgb(236 234 243 / .6); }
+.j-play { position: absolute; right: 12.85rem; bottom: 5.2vh; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 99px; background: rgb(12 12 18 / .82); border: 1px solid rgb(236 234 243 / .2); color: var(--color-soft); transition: border-color .2s; }
+.j-play:hover, .j-skip:hover { border-color: rgb(236 234 243 / .6); }
 
 /* ---------- editorial sections ---------- */
 .eco-lit path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .7s var(--ease-out-soft) forwards; filter: drop-shadow(0 0 1px rgb(123 77 255)); }

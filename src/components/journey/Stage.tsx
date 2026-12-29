@@ -3,8 +3,10 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Component, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
 import { clamp, journey, step } from "./clock";
+import { deck } from "./deck";
 import { elements, projectPanels } from "./panels";
 import { screens } from "./screens";
+import { stops } from "./scroll";
 import { Mirror, mirrorUniforms } from "./world/baked";
 import { CUT_IN, CUT_OUT, driveCamera, onStreet } from "./world/camera";
 import { FLOOR, Hall, hallEnvironment } from "./world/Hall";
@@ -29,6 +31,7 @@ function Director({ tier, onSlow, onFail }: { tier: Tier; onSlow: () => void; on
   const hallEnv = useMemo(() => hallEnvironment(gl), [gl]);
   const pointer = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
   const slow = useRef({ time: 0, frames: 0, last: 0, z: 0 });
+  const next = useRef(0);
 
   useEffect(() => {
     camera.layers.enable(1);
@@ -44,7 +47,9 @@ function Director({ tier, onSlow, onFail }: { tier: Tier; onSlow: () => void; on
   }, [mirror]);
 
   useFrame((_, dt) => {
-    journey.tick(Math.min(dt, 0.05));
+    next.current = deck.aim(dt);
+    if (deck.live < 0) deck.move(next.current, gl.domElement);
+    journey.tick(Math.min(dt, 0.1));
     const p = pointer.current, k = 1 - Math.exp(-dt * 3);
     p.x += (p.tx - p.x) * k;
     p.y += (p.ty - p.y) * k;
@@ -74,6 +79,7 @@ function Director({ tier, onSlow, onFail }: { tier: Tier; onSlow: () => void; on
     u.fade.value = 1 - Math.max(step(t, CUT_IN - 0.022, CUT_IN - 0.002) * (1 - step(t, CUT_IN, CUT_IN + 0.045)), 0) * 0.94;
     post.render(gl, scene, cam);
     projectPanels(cam, size.width, size.height);
+    if (next.current !== deck.live) deck.move(next.current, gl.domElement);
 
     s.time += dt; s.frames++;
     if (s.frames >= 80) {
@@ -112,17 +118,22 @@ class Boundary extends Component<{ onError: (e: Error) => void; children: ReactN
 /** HTML interfaces, mounted a little before they are needed and removed after */
 function Screens({ over }: { over: boolean }) {
   const [slot, setSlot] = useState(0);
+  const [ahead, setAhead] = useState(-1);
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => journey.subscribe((t) => setSlot(Math.round(t * 4))), []);
   useEffect(() => {
-    // while the camera moves the browser may scale a cached picture of each interface; at rest it redraws them sharp
-    const id = setInterval(() => root.current?.toggleAttribute("data-moving", Math.abs(journey.speed) > 0.012), 160);
+    const id = setInterval(() => {
+      // while the camera moves the browser may scale a cached picture of each interface; at rest it redraws them sharp
+      root.current?.toggleAttribute("data-moving", journey.speed > 0.012);
+      // towards the end of a section, the next one gets its interfaces ready
+      setAhead(journey.played > 0.6 && deck.live < stops.length - 1 ? deck.live + 1 : -1);
+    }, 160);
     return () => clearInterval(id);
   }, []);
-  const t = slot / 4;
+  const near = ([a, b]: [number, number], t: number) => t >= a - 0.5 && t <= b + 0.3;
   return (
     <div ref={root} className="j-screens absolute inset-0 overflow-hidden" aria-hidden inert>
-      {Object.entries(screens).filter(([, s]) => !!s.over === over && t >= s.range[0] - 0.5 && t <= s.range[1] + 0.3).map(([id, s]) => (
+      {Object.entries(screens).filter(([, s]) => !!s.over === over && (near(s.range, slot / 4) || (ahead >= 0 && near(s.range, stops[ahead].from)))).map(([id, s]) => (
         <div key={id} ref={(el) => { if (el) elements.set(id, el); return () => void elements.delete(id); }} className="absolute left-0 top-0 origin-top-left overflow-hidden" style={{ width: s.px, height: s.py, borderRadius: s.radius ?? (over ? 0 : 14), visibility: "hidden", overflow: over ? "visible" : "hidden" }}>
           {s.node}
         </div>
@@ -146,7 +157,11 @@ export default function Stage({ active, onReady, onProgress, onFail }: { active:
   const slow = useCallback(() => { if (forced === null) setTier((v) => Math.max(0, v - 1) as Tier); }, [forced]);
   const fail = useCallback(() => { if (forced === null) onFail("slow"); }, [forced, onFail]);
   const ready = useCallback(() => setSet(true), []);
-  const compiled = useCallback(() => { setWarm(true); onReady(); }, [onReady]);
+  const compiled = useCallback(() => { setWarm(true); deck.ready = true; onReady(); }, [onReady]);
+  useEffect(() => {
+    addEventListener("resize", deck.forget);
+    return () => { removeEventListener("resize", deck.forget); deck.reset(); };
+  }, []);
 
   return (
     <Boundary onError={error}>
