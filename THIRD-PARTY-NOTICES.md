@@ -1,21 +1,9 @@
 # Third-party notices
 
-## Microsoft Rocketbox Avatar Library
-
-Used for the people and their movement in `public/models`.
-
-MIT License. Copyright (c) Microsoft Corporation.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
 ## Fonts
 
-Space Grotesk, copyright the Space Grotesk Project Authors. Manrope, copyright the Manrope Project Authors. Liberation Serif, copyright Red Hat, Inc. All under the SIL Open Font License 1.1: https://openfontlicense.org
+Hedvig Letters Serif, copyright the Hedvig Letters Project Authors. Manrope, copyright the Manrope Project Authors. Both under the SIL Open Font License 1.1. The full licences are in `src/app/fonts`.
 
-## Basis Universal transcoder
+## Icons
 
-Copyright Binomial LLC. Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+The WhatsApp symbol comes from Simple Icons, released under CC0 1.0 Universal: https://github.com/simple-icons/simple-icons. The WhatsApp name and logo are trademarks of their owner.

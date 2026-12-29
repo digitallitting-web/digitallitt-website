@@ -24,12 +24,12 @@ export default async function InsightPage({ params }: Props) {
   const more = insights.filter((x) => x !== i).slice(0, 2);
   return (
     <>
-      <article className="wrap pb-24 pt-[calc(var(--header)+3rem)] lg:pt-[calc(var(--header)+4.5rem)]">
+      <article className="wrap pb-14 pt-[calc(var(--header)+1.25rem)] lg:pt-[calc(var(--header)+2.25rem)]">
         <Trail items={[["Home", "/"], ["Insights", "/insights"], [i.title, `/insights/${i.slug}`]]} />
-        <h1 className="t-1 mt-6 max-w-[20ch]">{i.title}</h1>
-        <p className="mt-6 font-semibold text-mute"><time dateTime={i.date}>{longDate(i.date)}</time>, {i.minutes} minute read</p>
-        <div className="relative mt-10 aspect-[3/2] overflow-hidden rounded-2xl md:aspect-[21/9]"><Image src={i.image} alt={i.imageAlt} fill priority sizes="92vw" className="object-cover" /></div>
-        <div className="mt-14 grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,42rem)_1fr]">
+        <h1 className="t-1 mt-3 max-w-[24ch]">{i.title}</h1>
+        <p className="mt-3 text-[.94rem] font-semibold text-mute"><time dateTime={i.date}>{longDate(i.date)}</time>, {i.minutes} minute read</p>
+        <div className="relative mt-6 aspect-[3/2] overflow-hidden rounded-2xl md:aspect-[21/9]"><Image src={i.image} alt={i.imageAlt} fill priority sizes="92vw" className="object-cover" /></div>
+        <div className="mt-10 grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,42rem)_1fr]">
           <div className="prose">
             {i.body.map((b, k) => b.h ? <h2 key={k}>{b.h}</h2> : b.list ? <ul key={k}>{b.list.map((x) => <li key={x}>{x}</li>)}</ul> : <p key={k}>{b.p}</p>)}
           </div>

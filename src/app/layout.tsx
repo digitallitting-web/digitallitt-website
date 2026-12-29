@@ -6,32 +6,34 @@ import { JsonLd } from "@/components/JsonLd";
 import { Consent } from "@/components/chrome/Consent";
 import { Footer } from "@/components/chrome/Footer";
 import { Header } from "@/components/chrome/Header";
-import { modeScript } from "@/components/journey/mode";
+import { AssistantDock } from "@/components/assistant/Dock";
 import "./globals.css";
 
-const grotesk = localFont({ src: "./fonts/space-grotesk.woff2", variable: "--font-space-grotesk", weight: "300 700", display: "swap" });
+const hedvig = localFont({ src: "./fonts/hedvig-letters-serif.woff2", variable: "--font-hedvig", weight: "400", display: "swap", adjustFontFallback: "Times New Roman" });
 const manrope = localFont({ src: "./fonts/manrope.woff2", variable: "--font-manrope", weight: "200 800", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Digitallitt | End-to-End Digital Marketing Agency", template: "%s | Digitallitt" },
+  title: { default: "Digitallitt | Digital Marketing Agency for Growth", template: "%s | Digitallitt" },
   description: "Digitallitt is an end-to-end digital marketing and business growth partner: branding, websites, SEO, social, performance marketing, lead generation, CRM and analytics.",
   applicationName: site.name,
   formatDetection: { telephone: false },
 };
-export const viewport: Viewport = { themeColor: "#07070b", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#08070e", colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${grotesk.variable} ${manrope.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${hedvig.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: modeScript }} />
+        {/* photographs start with the lamp off only when a script is there to switch it on */}
+        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
       </head>
       <body>
         <a href="#main" className="btn btn-primary fixed left-4 top-3 z-[70] -translate-y-24 focus:translate-y-0">Skip to content</a>
         <Header />
         <main id="main" tabIndex={-1} className="outline-none">{children}</main>
         <Footer />
+        <AssistantDock />
         <Consent />
         <JsonLd data={organisation()} />
       </body>

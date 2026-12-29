@@ -1,31 +1,13 @@
 "use client";
 import { useRef } from "react";
 import { demo } from "@/config/site";
-import { count, useCue } from "@/components/journey/clock";
+import { count, useCue } from "./clock";
 import { Icon, Mark, Photo, type IconName } from "./parts";
 
 function type(el: HTMLElement | undefined, text: string) {
   return (p: number) => {
     if (el) el.textContent = text.slice(0, Math.round(text.length * p));
   };
-}
-
-export function SearchBar({ from = 3.0, to = 3.24, query = demo.query }: { from?: number; to?: number; query?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useCue(ref, from, to, (tl, $) => {
-    const write = type($(".q")[0], query);
-    const o = { p: 0 };
-    tl.fromTo(o, { p: 0 }, { p: 1, duration: 0.85, ease: "none", onUpdate: () => write(o.p), onStart: () => write(0) }, 0).from($(".go"), { scale: 0.6, opacity: 0.3, duration: 0.12 }, 0.86);
-  });
-  return (
-    <div ref={ref} className="flex size-full items-center gap-[min(1rem,3cqw)] rounded-full bg-white px-[min(1.75rem,5cqw)] text-[#1b1a22]">
-      <Icon name="search" className="size-[min(1.75rem,7cqw)] text-[#6a6777]" strokeWidth={1.9} />
-      <p className="flex min-w-0 flex-1 items-center whitespace-nowrap font-sans text-[clamp(15px,4.3cqw,30px)] font-medium tracking-[-.01em]">
-        <span className="q whitespace-nowrap">{query}</span><span className="caret ml-0.5 inline-block h-[1.15em] w-[2.5px] bg-violet" />
-      </p>
-      <span className="go grid size-12 shrink-0 place-items-center rounded-full bg-violet text-white"><Icon name="search" className="size-5" strokeWidth={2.4} /></span>
-    </div>
-  );
 }
 
 const Stars = ({ n = 5, className = "" }: { n?: number; className?: string }) => (
@@ -69,7 +51,7 @@ export function LocalResults({ from = 3.42, to = 3.9 }: { from?: number; to?: nu
                     <p className="text-[14px] text-[#5d5a69]">{l.meta}</p>
                     <p className={`text-[14px] ${l.open.startsWith("Open") ? "text-[#137a4a]" : "text-[#a33]"}`}>{l.open}</p>
                   </div>
-                  {l.mine ? <Photo name="p-shop" sm className="size-[72px] rounded-lg" /> : <span className="size-[72px] shrink-0 rounded-lg bg-[#eceaf2]" />}
+                  {l.mine ? <Photo name="p-pack" sm className="size-[72px] rounded-lg" /> : <span className="size-[72px] shrink-0 rounded-lg bg-[#eceaf2]" />}
                 </li>
               ))}
             </ul>
@@ -81,8 +63,8 @@ export function LocalResults({ from = 3.42, to = 3.9 }: { from?: number; to?: nu
           </div>
           <div className="gbp min-w-0 overflow-hidden rounded-xl border border-[#e1dfe9] @max-3xl:order-1">
             <div className="grid h-[168px] grid-cols-[1.6fr_1fr] grid-rows-[minmax(0,1fr)] gap-1 overflow-hidden">
-              <Photo name="p-shop" className="gph size-full" />
-              <span className="grid min-h-0 grid-rows-[repeat(2,minmax(0,1fr))] gap-1"><Photo name="p-moon" sm className="gph size-full min-h-0" /><Photo name="p-inside" sm className="gph size-full min-h-0" /></span>
+              <Photo name="p-pack" className="gph size-full" />
+              <span className="grid min-h-0 grid-rows-[repeat(2,minmax(0,1fr))] gap-1"><Photo name="p-moon" sm className="gph size-full min-h-0" /><Photo name="p-shelf" sm className="gph size-full min-h-0" /></span>
             </div>
             <div className="p-4">
               <p className="gname font-display text-[24px] font-bold leading-tight tracking-tight">{demo.name}</p>
@@ -152,28 +134,3 @@ export function SeoResults({ from = 4.05, to = 4.85 }: { from?: number; to?: num
   );
 }
 
-export const seoSignals: { group: string; icon: IconName; items: string[] }[] = [
-  { group: "Technical", icon: "code", items: ["Pages load quickly", "Structured data added", "Crawl errors fixed"] },
-  { group: "Keywords", icon: "target", items: ["Search intent mapped", "Titles rewritten"] },
-  { group: "Content", icon: "file", items: ["Buying guide published", "Category pages expanded"] },
-  { group: "Authority", icon: "link", items: ["Featured by local press", "Supplier links earned"] },
-];
-
-export function SignalCard({ i, from, to }: { i: number; from?: number; to?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const a = from ?? 4.1 + i * 0.16;
-  useCue(ref, a, to ?? a + 0.2, (tl, $) => {
-    tl.from($(".chk"), { scale: 0, duration: 0.3, stagger: 0.18, ease: "back.out(2)" }, 0.1).from($(".it"), { opacity: 0.35, duration: 0.3, stagger: 0.18 }, 0.1).add(count($(".pc")[0], 20, 100, (v) => `${Math.round(v)}%`, 0.9), 0);
-  });
-  const s = seoSignals[i];
-  return (
-    <div ref={ref} className="size-full rounded-2xl bg-[#1b1530] p-4 text-soft ring-1 ring-violet-lit/35">
-      <p className="flex items-center gap-2 font-display text-[18px] font-semibold"><Icon name={s.icon} className="size-5 text-violet-lit" />{s.group}<span className="pc ml-auto font-sans text-[14px] tabular-nums text-mute">100%</span></p>
-      <ul className="mt-2 space-y-1 text-[14.5px]">
-        {s.items.map((x) => (
-          <li key={x} className="it flex items-center gap-2"><span className="chk grid size-4.5 place-items-center rounded-full bg-good text-obsidian"><Icon name="check" className="size-3" strokeWidth={3} /></span>{x}</li>
-        ))}
-      </ul>
-    </div>
-  );
-}

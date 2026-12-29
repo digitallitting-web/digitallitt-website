@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { demo } from "@/config/site";
-import { useCue } from "@/components/journey/clock";
+import { useCue } from "./clock";
 import { Browser, Icon, Mark, Photo } from "./parts";
 import { Lockup } from "./branding";
 
@@ -44,64 +44,7 @@ export function SitePage({ from, to }: { from?: number; to?: number }) {
   );
 }
 
-/** exploded layers: structure and interface, stacked in depth in front of the finished page */
-export function WireLayer({ from = 5.2, to = 5.36 }: { from?: number; to?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useCue(ref, from, to, (tl, $) => {
-    const g = $(".w") as unknown as SVGGeometryElement[];
-    g.forEach((e) => e.setAttribute("pathLength", "1"));
-    tl.fromTo(g, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, stagger: 0.03, ease: "power1.inOut" }, 0);
-  });
-  const r = (x: number, y: number, w: number, h: number) => `M${x} ${y}h${w}v${h}h${-w}Z`;
-  return (
-    <div ref={ref} className="size-full">
-      <svg viewBox="0 0 1000 640" className="size-full" fill="none" stroke="#9b86ff" strokeWidth="2.5" aria-hidden>
-        {[r(2, 2, 996, 636), r(40, 28, 150, 30), r(560, 34, 80, 18), r(660, 34, 80, 18), r(760, 34, 80, 18), r(860, 34, 100, 18), r(40, 280, 470, 60), r(40, 352, 400, 60), r(40, 430, 170, 38), "M540 90 960 450M960 90 540 450", r(540, 90, 420, 360), ...[0, 1, 2, 3].map((i) => r(40 + i * 235, 490, 215, 120))].map((d) => <path key={d} className="w" d={d} />)}
-      </svg>
-    </div>
-  );
-}
-
-export function UiLayer({ from = 5.28, to = 5.42 }: { from?: number; to?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useCue(ref, from, to, (tl, $) => {
-    tl.from($(".u"), { opacity: 0, scale: 0.86, duration: 0.35, stagger: 0.06 }, 0);
-  });
-  return (
-    <div ref={ref} className="relative size-full font-display text-chalk">
-      <span className="u absolute left-[4%] top-[4.5%] rounded-lg bg-violet px-4 py-2 text-[17px] font-semibold">Navigation</span>
-      <span className="u absolute left-[4%] top-[44%] rounded-lg bg-blue px-4 py-2 text-[17px] font-semibold">Headline</span>
-      <span className="u absolute left-[4%] top-[67%] rounded-full bg-chalk px-5 py-2.5 text-[17px] font-semibold text-bottle">Call to action</span>
-      <span className="u absolute right-[4%] top-[14%] rounded-lg bg-violet px-4 py-2 text-[17px] font-semibold">Photography</span>
-      <span className="u absolute bottom-[5%] left-[4%] rounded-lg bg-blue px-4 py-2 text-[17px] font-semibold">Products</span>
-      <span className="u absolute bottom-[5%] right-[4%] rounded-lg bg-violet px-4 py-2 text-[17px] font-semibold">Enquiry form</span>
-    </div>
-  );
-}
-
 export function SiteBrowser(props: { from?: number; to?: number }) {
   return <Browser url={demo.domain}><SitePage {...props} /></Browser>;
 }
 
-const nets = ["Instagram", "Facebook", "LinkedIn", "YouTube", "TikTok"];
-/** the website footer whose social links open the next scene */
-export function SiteFooter({ from = 7.0, to = 7.28 }: { from?: number; to?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useCue(ref, from, to, (tl, $) => {
-    tl.from($(".net"), { opacity: 0.4, duration: 0.2, stagger: 0.08 }, 0.1).to($(".net"), { backgroundColor: "#ee5a2c", color: "#07070b", duration: 0.15, stagger: 0.08 }, 0.35);
-  });
-  return (
-    <div ref={ref} className="flex size-full flex-col justify-between rounded-[14px] bg-bottle p-8 text-chalk">
-      <div className="flex items-start justify-between gap-6">
-        <Lockup className="text-[30px]" />
-        <p className="max-w-[24ch] text-right text-[16px] opacity-85">{demo.street}, your city. Open 10 to 6, Tuesday to Sunday.</p>
-      </div>
-      <div>
-        <p className="font-display text-[34px] font-semibold leading-tight tracking-tight">Follow the making</p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          {nets.map((n) => <span key={n} className="net rounded-full border border-chalk/40 px-5 py-2.5 text-[17px] font-bold">{n}</span>)}
-        </div>
-      </div>
-    </div>
-  );
-}

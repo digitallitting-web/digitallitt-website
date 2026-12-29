@@ -9,17 +9,17 @@ export const reasons = [
 
 export function WhyDigitallitt() {
   return (
-    <section aria-labelledby="why-title" className="on-light relative bg-soft py-24 text-obsidian lg:py-32">
-      <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.55fr]">
-        <div className="lg:sticky lg:top-32 lg:self-start">
+    <section aria-labelledby="why-title" className="screen on-light bg-chalk text-obsidian">
+      <div className="wrap">
+        <div className="grid items-end gap-x-12 gap-y-3 lg:grid-cols-[auto_minmax(0,40ch)] lg:justify-between">
           <h2 id="why-title" className="t-1">Why Digitallitt</h2>
-          <p className="mt-6 max-w-[34ch] text-[1.2rem] leading-relaxed text-[#4b4858]">Most businesses stitch their marketing together from five or six suppliers. We built the agency we would rather hire.</p>
+          <p className="lede !text-[#4b4858] lg:text-right">Most businesses stitch their marketing together from five or six suppliers. We built the agency we would rather hire.</p>
         </div>
-        <ul>
+        <ul className="mt-6 grid gap-x-12 gap-y-4 sm:gap-y-7 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-y-12">
           {reasons.map((r) => (
-            <li key={r.title} className="why-row relative grid gap-x-10 gap-y-3 py-8 first:pt-0 md:grid-cols-[1.15fr_1fr]">
-              <h3 className="font-display text-[clamp(1.45rem,2.2vw,2.15rem)] font-semibold leading-[1.08] tracking-[-.03em]">{r.title}</h3>
-              <p className="max-w-[46ch] text-[1.05rem] text-[#4b4858]">{r.text}</p>
+            <li key={r.title} className="border-t-2 border-obsidian pt-3 sm:pt-4">
+              <h3 className="t-2 !text-[clamp(1.2rem,1.75vw,1.75rem)]">{r.title}</h3>
+              <p className="mt-1.5 max-w-[46ch] text-[.94rem] leading-snug text-[#4b4858] sm:mt-2 sm:text-base sm:leading-normal">{r.text}</p>
             </li>
           ))}
         </ul>

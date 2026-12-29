@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { demo } from "@/config/site";
-import { count, useCue } from "@/components/journey/clock";
+import { count, useCue } from "./clock";
 import { Browser, chart, Icon, Mark, Photo, type IconName } from "./parts";
 
 type Cue = { from?: number; to?: number };
@@ -47,38 +47,7 @@ export function LandingVariant({ v, from = 10.05, to = 10.5 }: { v: "A" | "B" } 
   );
 }
 
-export function ReminderAd({ from = 10.5, to = 10.66 }: Cue) {
-  const ref = useRef<HTMLDivElement>(null);
-  useCue(ref, from, to, (tl, $) => void tl.from($(".note"), { y: -60, opacity: 0, duration: 0.5 }, 0.1).from($(".adv"), { opacity: 0, y: 40, duration: 0.4 }, 0.4));
-  return (
-    <div ref={ref} className="@container flex size-full flex-col rounded-[34px] bg-[#e9e7f0] p-4 pt-10 text-[14px] text-[#17161d]">
-      <p className="note text-center text-[14px] font-semibold text-[#5d5a69]">Three days later</p>
-      <div className="adv mt-3 overflow-hidden rounded-2xl bg-white">
-        <div className="flex items-center gap-2.5 p-3"><span className="grid size-9 place-items-center rounded-full bg-kiln text-chalk"><Mark className="size-5" /></span><span className="leading-tight"><b className="block">{demo.name}</b><span className="text-[12.5px] opacity-75">Sponsored</span></span></div>
-        <Photo name="p-vase" className="h-[clamp(9rem,58cqw,16rem)] w-full" />
-        <div className="p-3.5"><p className="font-display text-[20px] font-bold leading-tight tracking-tight">Still thinking about that vase?</p><p className="mt-1 text-[14px]">Tell us your space and we will sketch it for free.</p><span className="mt-3 block rounded-lg bg-violet py-3 text-center text-[15px] font-bold text-white">Come back and finish</span></div>
-      </div>
-      <p className="mt-auto pb-2 text-center text-[12.5px] text-[#5d5a69]">Shown up to 3 times. Consent on file.</p>
-    </div>
-  );
-}
-
 const events: [string, string][] = [["Page view", "Search ad"], ["Scroll 75%", "Same visit"], ["Left without enquiring", "Added to audience"], ["Returned", "Reminder ad"], ["Form submitted", "Counted once"]];
-export function TrackingLog({ from = 10.4, to = 10.86 }: Cue) {
-  const ref = useRef<HTMLDivElement>(null);
-  useCue(ref, from, to, (tl, $) => void tl.from($(".ev"), { opacity: 0, x: -16, duration: 0.12, stagger: 0.18 }, 0.02));
-  return (
-    <div ref={ref} className="size-full rounded-[14px] bg-char-2 p-5 text-soft">
-      <p className="font-display text-[19px] font-semibold">One visitor, tracked with consent</p>
-      <ol className="mt-3 space-y-2.5 text-[15px]">
-        {events.map(([a, b], i) => (
-          <li key={a} className="ev flex items-center gap-3"><span className={`size-2.5 rounded-full ${i === 4 ? "bg-good" : i === 2 ? "bg-[#c98a10]" : "bg-violet-lit"}`} /><b>{a}</b><span className="ml-auto text-[14px] text-mute">{b}</span></li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
 export const lead = { name: "Sample Customer", email: "customer@example.com", phone: "555 0142", want: "Dinner set for eight" };
 const fields: [string, string][] = [["Name", lead.name], ["Email", lead.email], ["Phone", lead.phone], ["What would you like made?", lead.want]];
 export function EnquiryDemo({ from = 11.02, to = 11.5 }: Cue) {
@@ -103,16 +72,6 @@ export function EnquiryDemo({ from = 11.02, to = 11.5 }: Cue) {
         <p className="flex items-center gap-2.5 text-[14px]"><span className="grid size-5 place-items-center rounded bg-[#ece7ff]"><span className="ok grid size-5 place-items-center rounded bg-violet text-white"><Icon name="check" className="size-3.5" strokeWidth={3} /></span></span>You may message me on WhatsApp about this</p>
       </div>
       <span className="send mt-auto rounded-full bg-violet py-3.5 text-center text-[17px] font-bold text-white">Send enquiry</span>
-    </div>
-  );
-}
-
-export function LeadCard({ stage }: { stage?: string }) {
-  return (
-    <div className="flex size-full flex-col justify-between rounded-[20px] bg-gradient-to-br from-violet to-[#3a5cff] p-6 text-white">
-      <div className="flex items-start justify-between"><span className="grid size-12 place-items-center rounded-full bg-white/20"><Icon name="user" className="size-6" /></span><span className="rounded-full bg-white px-3 py-1 text-[14px] font-bold text-[#3b1fb0]">{stage ?? "New lead"}</span></div>
-      <div><p className="font-display text-[27px] font-bold leading-tight tracking-tight">{lead.name}</p><p className="mt-1 text-[16px]">{lead.want}</p></div>
-      <p className="flex justify-between text-[14.5px]"><span>Source: reminder ad</span><span>Opted in to WhatsApp</span></p>
     </div>
   );
 }
@@ -166,59 +125,3 @@ const steps: { icon: IconName; title: string; text: string; human?: boolean }[] 
   { icon: "cal", title: "Appointment booked", text: "Thursday, 11 am" },
   { icon: "heart", title: "Onboarding sequence", text: "Starts after payment" },
 ];
-export function Workflow({ from = 12.12, to = 12.88 }: Cue) {
-  const ref = useRef<HTMLDivElement>(null);
-  useCue(ref, from, to, (tl, $) => {
-    tl.fromTo($(".flow"), { scaleX: 0 }, { scaleX: 1, duration: 0.94, ease: "none" }, 0).from($(".node"), { opacity: 0.28, duration: 0.06, stagger: 0.138 }, 0.03).from($(".dot"), { scale: 0.4, duration: 0.06, stagger: 0.138 }, 0.03);
-  });
-  return (
-    <div ref={ref} className="@container size-full">
-      <div className="relative flex size-full items-start pt-1 text-soft @max-3xl:flex-col @max-3xl:gap-3">
-        <span className="absolute left-0 right-0 top-[25px] h-0.5 bg-white/12 @max-3xl:hidden" /><span className="flow absolute left-0 right-0 top-[25px] h-0.5 origin-left bg-gradient-to-r from-violet to-blue shadow-[0_0_12px_rgb(123_77_255/.9)] @max-3xl:hidden" />
-        {steps.map((s) => (
-          <div key={s.title} className="node relative flex-1 pr-3 @max-3xl:flex @max-3xl:items-center @max-3xl:gap-3">
-            <span className={`dot grid size-11 shrink-0 place-items-center rounded-full ${s.human ? "bg-kiln" : "bg-violet"} text-white`}><Icon name={s.icon} className="size-5" /></span>
-            <span><b className="mt-2.5 block text-[15px] leading-tight @max-3xl:mt-0">{s.title}</b><span className="mt-0.5 block text-[13.5px] text-mute">{s.text}</span></span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export function WhatsAppPreview({ from = 12.3, to = 12.6 }: Cue) {
-  const ref = useRef<HTMLDivElement>(null);
-  useCue(ref, from, to, (tl, $) => void tl.from($(".msg"), { opacity: 0, y: 22, scale: 0.94, duration: 0.18, stagger: 0.24 }, 0.05));
-  return (
-    <div ref={ref} className="flex size-full flex-col rounded-[34px] bg-[#e9e4db] pt-9 text-[15px] leading-snug text-[#17161d]">
-      <div className="flex items-center gap-2.5 bg-bottle px-4 py-3 text-chalk"><span className="grid size-9 place-items-center rounded-full bg-kiln"><Mark className="size-5" /></span><span className="leading-tight"><b className="block">{demo.name}</b><span className="text-[13px] opacity-85">Business account</span></span></div>
-      <div className="flex flex-1 flex-col gap-2.5 p-3.5">
-        <p className="msg mr-7 rounded-2xl rounded-tl-sm bg-white p-3">Hello! Thanks for asking about a dinner set for eight. Here are two glazes that suit it.</p>
-        <Photo name="p-table" sm className="msg mr-16 h-32 w-[72%] rounded-2xl" />
-        <p className="msg ml-10 rounded-2xl rounded-tr-sm bg-[#d2f0cf] p-3">The green one, please. Can I come and see it?</p>
-        <p className="msg mr-7 rounded-2xl rounded-tl-sm bg-white p-3">Of course. Thursday at 11 is free. Reply STOP at any time to end messages.</p>
-      </div>
-    </div>
-  );
-}
-
-export function EmailPreview() {
-  return (
-    <div className="size-full rounded-[14px] bg-white p-4 text-[#1b1a22]">
-      <p className="flex items-center gap-2 text-[14px] text-[#5d5a69]"><Icon name="mail" className="size-4 text-violet" /><b className="text-[#1b1a22]">{demo.name}</b><span className="ml-auto">Now</span></p>
-      <p className="mt-2 text-[17px] font-bold leading-tight">We have your enquiry</p>
-      <p className="mt-1 text-[14.5px] leading-snug text-[#4d4a58]">A maker will reply by tomorrow afternoon. In the meantime, here is how a commission works.</p>
-    </div>
-  );
-}
-
-export function ConvertedToast({ from = 12.84, to = 12.92 }: Cue) {
-  const ref = useRef<HTMLDivElement>(null);
-  useCue(ref, from, to, (tl, $) => void tl.from($(".tick"), { scale: 0, rotate: -40, duration: 0.6, ease: "back.out(2.4)" }, 0.2));
-  return (
-    <div ref={ref} className="flex size-full items-center gap-4 rounded-2xl bg-[#12382a] px-5 text-soft ring-1 ring-good/60">
-      <span className="tick grid size-13 shrink-0 place-items-center rounded-full bg-good text-obsidian"><Icon name="check" className="size-7" strokeWidth={2.8} /></span>
-      <span className="leading-tight"><b className="block font-display text-[22px] font-semibold tracking-tight">New customer</b><span className="text-[15.5px] text-soft/85">{lead.want}, deposit paid</span></span>
-    </div>
-  );
-}

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -36,15 +37,11 @@ export function Header() {
   }
 
   useEffect(() => {
-    // over the 3D journey the header stays clear; it turns solid once the journey has scrolled away
-    const on = () => {
-      const j = path === "/" && document.documentElement.dataset.cinematic !== undefined ? document.getElementById("journey") : null;
-      setSolid(window.scrollY > (j ? j.offsetHeight - window.innerHeight * 0.2 : 24));
-    };
+    const on = () => setSolid(window.scrollY > 24);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
-  }, [path]);
+  }, []);
 
   useEffect(() => {
     if (!mega && !menu) return;
@@ -78,18 +75,18 @@ export function Header() {
 
   return (
     <header ref={root} className="fixed inset-x-0 top-0 z-50">
-      <div aria-hidden className={`pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-obsidian/85 to-transparent transition-opacity duration-300 ${solid || mega || menu ? "opacity-0" : "opacity-100"}`} />
-      <div className={`relative transition-colors duration-300 ${mega || menu ? "bg-obsidian" : solid ? "bg-obsidian/95" : ""}`}>
+      <div aria-hidden className={`pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-obsidian/80 to-transparent transition-opacity duration-300 ${solid || mega || menu ? "opacity-0" : "opacity-100"}`} />
+      <div className={`relative transition-colors duration-300 ${mega || menu ? "bg-obsidian" : solid ? "bg-obsidian/92 backdrop-blur-md" : ""}`}>
         <div className="wrap flex h-[var(--header)] items-center justify-between gap-6">
           <Link href="/" className="-my-2 py-2" aria-label="Digitallitt, home">
-            <Wordmark className="h-[1.6rem] w-auto min-[380px]:h-[1.9rem]" />
+            <Wordmark className="h-[1.45rem] w-auto min-[380px]:h-[1.65rem]" />
           </Link>
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-1 text-[0.975rem] font-semibold">
+            <ul className="flex items-center gap-1 text-[0.925rem] font-semibold">
               {nav.map((n) =>
                 n.mega ? (
                   <li key={n.href} onPointerEnter={hover(true)} onPointerLeave={hover(false)} className="flex items-center">
-                    <Link href={n.href} aria-current={active(n.href) ? "page" : undefined} className="rounded-full py-2 pl-4 pr-1 text-soft/85 hover:text-white aria-[current=page]:text-white">
+                    <Link href={n.href} aria-current={active(n.href) ? "page" : undefined} className="rounded-full py-2 pl-3.5 pr-0.5 text-soft/85 hover:text-white aria-[current=page]:text-white">
                       {n.label}
                     </Link>
                     <button ref={megaBtn} type="button" aria-expanded={mega} aria-controls={megaId} onClick={() => setMega((v) => !v)} className="grid size-9 place-items-center rounded-full text-soft/85 hover:text-white">
@@ -98,10 +95,35 @@ export function Header() {
                         <path d="m2 4 4 4 4-4" />
                       </svg>
                     </button>
+                    <div id={megaId} hidden={!mega} className="absolute inset-x-0 top-full hidden border-t border-soft/10 bg-obsidian pb-7 pt-6 text-base font-normal lg:block [&[hidden]]:!hidden">
+                      <div className="wrap grid grid-cols-4 gap-x-10">
+                        {groups.map((g) => (
+                          <div key={g.name}>
+                            <p className="font-display text-[1.2rem]">{g.name}</p>
+                            <div className="lit-line mb-2.5 mt-2.5 opacity-80" />
+                            <ul>
+                              {byGroup(g.name).map((s) => (
+                                <li key={s.slug}>
+                                  <Link href={`/services/${s.slug}`} className="group -mx-2.5 flex items-center gap-3 rounded-xl p-2.5 hover:bg-char-2">
+                                    <Image src={`/scenes/${s.scene}.webp`} alt="" width={52} height={52} loading="lazy" className="size-[3.25rem] shrink-0 rounded-lg" />
+                                    <span><span className="block text-[.92rem] font-bold leading-snug">{s.name}</span><span className="mt-0.5 block text-[.84rem] leading-snug text-mute">{s.line}</span></span>
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="wrap mt-4">
+                        <Link href="/services" className="link inline-flex items-center gap-2">
+                          See all services <Arrow />
+                        </Link>
+                      </div>
+                    </div>
                   </li>
                 ) : (
                   <li key={n.href}>
-                    <Link href={n.href} aria-current={active(n.href) ? "page" : undefined} className="block rounded-full px-4 py-2 text-soft/85 hover:text-white aria-[current=page]:text-white">
+                    <Link href={n.href} aria-current={active(n.href) ? "page" : undefined} className="block rounded-full px-3.5 py-2 text-soft/85 hover:text-white aria-[current=page]:text-white">
                       {n.label}
                     </Link>
                   </li>
@@ -110,7 +132,7 @@ export function Header() {
             </ul>
           </nav>
           <div className="flex items-center gap-2 min-[380px]:gap-3">
-            <Link href="/contact" onClick={() => track("cta_click", { location: "header" })} className="btn btn-primary !min-h-11 !px-4 !py-2 min-[380px]:!px-5 !text-[0.95rem]">
+            <Link href="/contact" onClick={() => track("cta_click", { location: "header" })} className="btn btn-primary !min-h-10 !px-4 !py-1.5 !text-[.9rem]">
               Let&rsquo;s Talk
             </Link>
             <button ref={menuBtn} type="button" onClick={() => setMenu((v) => !v)} aria-expanded={menu} aria-controls="mobile-menu" className="grid size-11 place-items-center rounded-full border border-soft/25 lg:hidden">
@@ -122,40 +144,14 @@ export function Header() {
             </button>
           </div>
         </div>
-
-        <div id={megaId} hidden={!mega} onPointerEnter={hover(true)} onPointerLeave={hover(false)} className="absolute inset-x-0 top-full hidden border-t border-soft/10 bg-obsidian pb-10 pt-8 lg:block [&[hidden]]:!hidden">
-          <div className="wrap grid grid-cols-4 gap-x-10">
-            {groups.map((g) => (
-              <div key={g.name}>
-                <p className="font-display text-[1.15rem] font-semibold tracking-tight">{g.name}</p>
-                <div className="lit-line mb-3 mt-3 opacity-80" />
-                <ul>
-                  {byGroup(g.name).map((s) => (
-                    <li key={s.slug}>
-                      <Link href={`/services/${s.slug}`} className="group -mx-3 block rounded-xl px-3 py-2.5 hover:bg-char-2">
-                        <span className="block text-[0.975rem] font-bold leading-snug">{s.name}</span>
-                        <span className="mt-0.5 block text-[0.9rem] leading-snug text-mute">{s.line}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <div className="wrap mt-6">
-            <Link href="/services" className="link inline-flex items-center gap-2">
-              See all services <Arrow />
-            </Link>
-          </div>
-        </div>
       </div>
 
-      <div id="mobile-menu" hidden={!menu} data-lenis-prevent className="fixed inset-x-0 bottom-0 top-[var(--header)] overflow-y-auto overscroll-contain bg-obsidian lg:!hidden">
+      <div id="mobile-menu" hidden={!menu} className="fixed inset-x-0 bottom-0 top-[var(--header)] overflow-y-auto overscroll-contain bg-obsidian lg:!hidden">
         <nav aria-label="Mobile" className="wrap pb-14 pt-4">
           <ul className="divide-y divide-soft/10 border-b border-soft/10">
             {nav.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} aria-current={active(n.href) ? "page" : undefined} className="font-display block py-3.5 text-[1.7rem] font-semibold tracking-tight aria-[current=page]:text-violet-lit">
+                <Link href={n.href} aria-current={active(n.href) ? "page" : undefined} className="font-display block py-3 text-[1.5rem] aria-[current=page]:text-violet-lit">
                   {n.label}
                 </Link>
               </li>
@@ -163,12 +159,12 @@ export function Header() {
           </ul>
           {groups.map((g) => (
             <div key={g.name} className="mt-8">
-              <p className="font-bold text-violet-lit">{g.name}</p>
+              <p className="font-display text-[1.15rem] text-violet-lit">{g.name}</p>
               <ul className="mt-1">
                 {byGroup(g.name).map((s) => (
                   <li key={s.slug}>
-                    <Link href={`/services/${s.slug}`} className="block py-2.5 font-semibold text-soft/90">
-                      {s.name}
+                    <Link href={`/services/${s.slug}`} className="flex min-h-11 items-center gap-3 py-1.5 font-semibold text-soft/90">
+                      <Image src={`/scenes/${s.scene}.webp`} alt="" width={40} height={40} loading="lazy" className="size-10 shrink-0 rounded-lg" />{s.name}
                     </Link>
                   </li>
                 ))}

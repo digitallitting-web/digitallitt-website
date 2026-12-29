@@ -1,6 +1,6 @@
 # Digitallitt website
 
-An immersive agency site built with Next.js (App Router), React, TypeScript, Tailwind CSS, Three.js, React Three Fiber, GSAP and Lenis.
+The Digitallitt agency site: a one-screen-per-section homepage, thirteen structured service pages, an assistant that answers questions, and a WhatsApp hand-off. Built with Next.js (App Router), React, TypeScript, Tailwind CSS and GSAP.
 
 ## Run it
 
@@ -26,66 +26,73 @@ The site opens at http://localhost:3000. For a production check, run `npm run bu
    - Set `ENQUIRY_WEBHOOK_URL`, or the three Resend values, or both. Without one, the form tells visitors that their enquiry was **not** sent.
 2. Replace the temporary assets listed in `ASSETS.md`, starting with the wordmark.
 3. Replace the demonstration projects in `src/content/work.ts`.
-4. Have the privacy notice (`src/app/privacy/page.tsx`) checked for the countries you work in.
-5. Check the budget ranges in `src/lib/enquiry.ts`. They are in US dollars.
+4. Have the privacy notice (`src/app/privacy/page.tsx`) checked for the countries you work in. It already covers the assistant and WhatsApp.
+5. Check the budget ranges in `src/lib/enquiry-options.ts`. They are in US dollars.
 
-Values that start with `NEXT_PUBLIC_` are visible to everyone. Webhook addresses, secrets and API keys are read only on the server, in `src/lib/deliver.ts`.
+Values that start with `NEXT_PUBLIC_` are visible to everyone. Keys, tokens and webhook addresses are read only on the server.
 
 ## Hosting
 
-Any host that runs Next.js with Node works. The enquiry form needs the server route `src/app/api/enquiry`, so a purely static host will not deliver enquiries. The route limits each visitor to five enquiries in ten minutes, in memory. If you run several instances, put a shared limit in front of it.
+Any host that runs Next.js with Node works. The form, the assistant and the WhatsApp bot need the server routes in `src/app/api`, so a purely static host is not enough. Limits on messages and enquiries are kept in memory. If you run several instances, put a shared limit in front of them.
 
 ## Where things are
 
 | Path | What it holds |
 | --- | --- |
-| `src/config/site.ts` | Agency details, and the demonstration business used in every interface |
-| `src/content/chapters.ts` | The fifteen chapters: copy, what each one plays and for how long, description for screen readers |
-| `src/content/services.ts` | Service pages, menu groups and the ecosystem map |
+| `src/config/site.ts` | Agency details, and the demonstration business used in every example |
+| `src/content/menu.ts` | The thirteen services in their four groups. Menus, the homepage and the footer read it |
+| `src/content/services.ts`, `service-details.ts`, `service-items.ts` | Everything on a service page, including its search title and description |
+| `src/content/faqs.ts` | General questions, shown on the homepage and used by the assistant |
+| `src/content/scenes.ts` | Image descriptions |
 | `src/content/work.ts`, `insights.ts` | Portfolio and articles |
-| `src/components/journey` | The homepage story |
-| `src/components/interfaces` | Search results, phones, dashboards, CRM and so on, written in HTML and CSS |
-| `src/components/sections`, `forms`, `chrome` | Editorial sections, the enquiry form, header and footer |
-| `pipeline` | Scripts that generate the 3D models, baked light, textures and photography |
+| `src/components/scene` | The photographs, the lamp that switches on, and the moving details on top |
+| `src/components/interfaces` | Example search results, phones, dashboards and CRM, written in HTML and CSS |
+| `src/components/assistant` | The assistant and the WhatsApp quick chat |
+| `src/lib/assistant` | What the assistant knows and how it answers |
+| `pipeline` | Scripts that made the photographs |
 
-## How the journey works
+## The assistant
 
-The homepage opens with sixteen full-screen sections: the headline, then one for each chapter. They scroll like any other page. When a section comes into view its scene plays by itself, once, and rests on its last picture. Scrolling never drives the animation. A round button beside Skip Experience pauses the scene or plays it again.
+The "Ask us" button opens a chat. It answers in one of two ways:
 
-All sections share one 3D stage, because a browser cannot run fifteen of them. The stage stands inside the section being read. When the next one comes up, the finished picture stays behind and the stage moves on.
+| | Built-in answers | AI answers |
+| --- | --- | --- |
+| Needs | Nothing | `ANTHROPIC_API_KEY` and `ASSISTANT_MODEL` |
+| Answers from | The service pages and questions on this site, matched by keyword | The same content, in a real conversation |
+| If it cannot help | Offers the services list, WhatsApp and the form | Says so, and offers the same |
 
-There is one clock. `journey.t` runs from 0 to 15, where the whole number is the chapter and the fraction is the position inside it. The camera, the people, the light and every interface are calculated from it, so any moment can be reproduced.
+Set both values and restart to switch AI answers on. If the AI service is slow, busy or down, the chat falls back to the built-in answers.
 
-- `clock.tsx` plays a part of the clock in real time. `play: [from, to, seconds]` in `chapters.ts` says which part each section plays and how long it takes.
-- `deck.ts` moves the stage from section to section and leaves the finished pictures behind.
-- `scroll.ts` lists the sections, goes to one, and finishes a scroll that has nearly arrived. It only continues in the direction the visitor was already going, and any new input takes over.
-- `world/camera.ts` holds the camera keyframes: time, position, target, field of view, and how far the picture shifts to leave room for the copy.
-- `world/Stations.tsx` places the objects of each chapter.
-- `screens.tsx` lists every interface shown in 3D, with its pixel size and the times when it is mounted.
-- Interfaces are real HTML behind a transparent canvas. The scene cuts a window for each one, so text stays sharp and objects can pass in front of it.
-- `useCue(ref, from, to, build)` gives an interface a GSAP timeline that plays between two moments.
+- It knows what is in `src/content` and nothing else about your business. Change the content and its answers change.
+- It is told not to quote prices, promise results or invent clients, and it says that it is automated.
+- Rules and tone are in `src/lib/assistant/knowledge.ts`. Limits are in `src/app/api/chat/route.ts`: 8 messages a minute and 80 a day for each visitor, 1,000 characters each. Set a monthly spending limit in your Anthropic account as well.
+- Conversations are not stored by this site. They stay in the visitor's browser tab.
 
-**To change the copy or pace of a chapter,** edit `chapters.ts`. **To change the demonstration business,** edit `demo` in `site.ts`. The signs and packaging are part of the 3D models, so a different name there means running the pipeline again.
+## WhatsApp
 
-In development, type `__journey.set(6.5)` in the browser console to jump to a moment of the section on screen.
+**Quick chat.** Set `NEXT_PUBLIC_WHATSAPP_NUMBER`. The green button asks three short questions, writes the first message and opens WhatsApp with it. The visitor sees the text and presses send.
 
-### Three versions of one story
+**Automatic replies (optional).** With a WhatsApp Business account on Meta's Cloud API, the same assistant can reply inside WhatsApp:
 
-| Version | Who gets it |
-| --- | --- |
-| Cinematic 3D | Landscape screens from 1024px with WebGL 2, at least 4 GB of memory, and motion allowed |
-| Light | Phones, tablets in portrait, data saver, reduced motion, and anything without WebGL. It has its own layouts in `journey/lite`, using the same interfaces at reading size. Each one plays once when it comes into view |
-| Static | Reduced motion gets the light version with every interface in its finished state |
+1. Set `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_APP_SECRET`, and a `WHATSAPP_VERIFY_TOKEN` that you make up.
+2. In the Meta app dashboard, set the webhook to `https://your-domain/api/whatsapp` with the same verify token, and subscribe to `messages`.
 
-If the 3D scene fails to load or the graphics context is lost, the page switches to the light version. Visitors can change version from the footer. For testing, add `?experience=light` or `?experience=full`, and `?quality=0`, `1` or `2` to fix the graphics quality, which otherwise adapts to the frame rate.
+It only answers people who write first. `HUMAN` pauses it for that person, `STOP` ends it, and `BOT` brings it back. Conversations are held in memory for this, so use a single long-running instance, or move that map to a shared store.
 
-### Libraries
+## How the pages work
 
-Drei and Framer Motion were in the original specification and are not used. The few helpers needed (model loading, HTML in 3D, reflections) are written for this scene, which made the compositing possible and the download smaller. GSAP covers all timelines.
+- Each homepage section is sized to one screen on a laptop. Type and spacing scale with the window, and `.wrap` keeps the same margin on both sides at every width.
+- Every service has a photograph taken twice, with the lamp off and on. The lit one fades in when the picture is reached, and small HTML details move on top of it. With reduced motion everything is shown finished and still.
+- The page scrolls natively. On large screens the homepage settles gently on a section, and nothing blocks or replaces the scroll.
+- There is no WebGL. The rotating model on the homepage is a short film, loaded after the page and skipped for reduced motion and data saver.
 
 ## Adding a case study
 
 Add an entry to `projects` in `src/content/work.ts` with `demonstration: false`. Put images in `public/photos`. `results` and `quote` are optional, so fill them only with figures and words the client has approved. Each result needs a `source`. The notice about demonstration projects disappears when none are left. Demonstrations are left out of the sitemap.
+
+## Search
+
+Each page has its own title, description, canonical link and social card. Service pages carry `Service` and `FAQPage` structured data, articles carry `Article`, and the site carries `ProfessionalService`. The sitemap and robots file are generated. After launch, add the site to Google Search Console and submit `/sitemap.xml`.
 
 ## Analytics
 
@@ -93,11 +100,17 @@ Add an entry to `projects` in `src/content/work.ts` with `demonstration: false`.
 
 | Event | When |
 | --- | --- |
-| `journey_chapter`, `journey_skip`, `journey_fallback` | Progress through the homepage story |
 | `enquiry_start`, `enquiry_invalid`, `enquiry_error`, `generate_lead` | The enquiry form. Mark `generate_lead` as a conversion |
-| `cta_click`, `service_click`, `ecosystem_select` | Navigation |
+| `assistant_open`, `assistant_answer` | The assistant. The text of messages is never sent |
+| `cta_click` | Main buttons |
 | `booking_click`, `whatsapp_click`, `email_click`, `phone_click` | Contact choices |
 
-## Regenerating the 3D assets
+## Making new photographs
 
-You only need this to change the models. It uses Blender 5 as a Python module (`bpy`), the Microsoft Rocketbox avatar library and KTX-Software 4.4 or newer. In order: `textures.py`, `characters.py`, `street.py` through `bake.py`, `lightmaps.py`, `props.py`, `photos.py`, then `npm run assets:optimise -- <work_dir>`. `walk-clip.js` records the film that phones see in chapter 2. Each script states its arguments at the top.
+You only need this to change the pictures. It uses Blender 5 as a Python module (`bpy`), Pillow and Playwright.
+
+1. `textures.py` makes the surfaces, `prints.js` the posters, phone screens and papers seen in the photographs.
+2. `stills.py <work_dir> <scene>` takes a photograph. `film` takes the frames of the homepage film.
+3. `optimise.py <renders_dir>` writes the files in `public`.
+
+Each script states its arguments at the top.

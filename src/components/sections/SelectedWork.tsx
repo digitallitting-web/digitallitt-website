@@ -1,38 +1,41 @@
+import Image from "next/image";
 import Link from "next/link";
 import { projects, type Project } from "@/content/work";
 import { Arrow } from "@/components/ui/Arrow";
-import { WorkPreview } from "./WorkPreview";
 
-export function ProjectTile({ p, wide, priority, h: H = "h3" }: { p: Project; wide?: boolean; priority?: boolean; h?: "h2" | "h3" }) {
+export function ProjectTile({ p, h: H = "h3", sizes, priority, small, className = "aspect-[4/3]" }: { p: Project; h?: "h2" | "h3"; sizes: string; priority?: boolean; /** title only on phones */ small?: boolean; className?: string }) {
   return (
-    <article className="group relative">
-      <WorkPreview cover={p.cover} alt={p.coverAlt} reveal={p.gallery[0].src} priority={priority} className={wide ? "aspect-[4/3] md:aspect-[2/1]" : "aspect-[4/3]"} sizes={wide ? "(min-width: 1472px) 1330px, 92vw" : "(min-width: 768px) 46vw, 92vw"} />
-      <div className="mt-5 flex items-start justify-between gap-6">
+    <article className="group relative flex h-full flex-col">
+      <div className={`relative overflow-hidden rounded-2xl bg-char-2 ${className}`}>
+        <Image src={p.cover} alt={p.coverAlt} fill sizes={sizes} priority={priority} className="object-cover transition-[scale] duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.035]" />
+      </div>
+      <div className="mt-3.5 flex items-start justify-between gap-5">
         <div>
-          <H className="t-3 !text-[clamp(1.45rem,2.1vw,2rem)]"><Link href={`/work/${p.slug}`} className="after:absolute after:inset-0 after:content-['']">{p.title}</Link></H>
-          <p className="mt-2 max-w-[48ch] text-mute">{p.summary}</p>
-          <p className="mt-2 font-semibold">{p.disciplines.join(", ")}</p>
+          <H className="t-3"><Link href={`/work/${p.slug}`} className="after:absolute after:inset-0 after:content-['']">{p.title}</Link></H>
+          <p className={`mt-1 max-w-[52ch] text-[.95rem] leading-snug text-mute ${small ? "max-sm:hidden" : ""}`}>{p.summary}</p>
         </div>
-        <Arrow dir="up-right" className="mt-2 size-6 shrink-0 text-violet-lit transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
+        <Arrow dir="up-right" className={`mt-1 size-5 shrink-0 ${small ? "max-sm:hidden" : ""} text-violet-lit transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5`} />
       </div>
     </article>
   );
 }
-export const DemonstrationNote = () => <p className="max-w-[56ch] text-mute">These are demonstration projects for a fictional shop, made to show how we work. Client projects will appear here once each client has approved them.</p>;
+export const DemonstrationNote = ({ className = "" }: { className?: string }) => <p className={`lede max-w-[46ch] ${className}`}>Demonstration projects for an invented shop, made to show how we work. Client projects appear here once each client approves them.</p>;
 
 export function SelectedWork() {
   const [first, ...rest] = projects;
-  const demo = projects.every((p) => p.demonstration);
   return (
-    <section aria-labelledby="work-title" className="relative bg-char py-24 lg:py-32">
+    <section aria-labelledby="work-title" className="screen">
       <div className="wrap">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-12 gap-y-2 lg:mb-7">
           <h2 id="work-title" className="t-1">Selected Work</h2>
-          {demo && <DemonstrationNote />}
+          <p className="lede max-w-[52ch] md:text-right">{projects.every((p) => p.demonstration) && "Demonstrations for an invented shop, not client results. "}<Link href="/work" className="link whitespace-nowrap !text-soft">See all work</Link></p>
         </div>
-        <ProjectTile p={first} wide />
-        <div className="mt-16 grid gap-x-8 gap-y-14 md:grid-cols-2">{rest.slice(0, 2).map((p) => <ProjectTile key={p.slug} p={p} />)}</div>
-        <p className="mt-14"><Link href="/work" className="link">See all work</Link></p>
+        <div className="grid gap-x-7 gap-y-6 lg:grid-cols-[1.62fr_1fr]">
+          <ProjectTile p={first} sizes="(min-width: 1024px) 52vw, 88vw" className="aspect-[3/2] lg:aspect-auto lg:h-full lg:min-h-0" />
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-7 lg:grid-cols-1 lg:gap-y-6">
+            {rest.slice(0, 2).map((p) => <ProjectTile key={p.slug} p={p} small sizes="(min-width: 1024px) 32vw, 44vw" className="aspect-[16/10] lg:aspect-auto lg:h-[min(20svh,14rem)]" />)}
+          </div>
+        </div>
       </div>
     </section>
   );

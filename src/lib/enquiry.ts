@@ -1,8 +1,6 @@
 import { z } from "zod";
-import { services } from "@/content/services";
-
-export const budgets = ["Not sure yet", "Under $1,000 a month", "$1,000 to $5,000 a month", "$5,000 to $15,000 a month", "Over $15,000 a month", "One-off project"] as const;
-export const serviceOptions = services.map((s) => ({ value: s.slug, label: s.name }));
+import { menu as services } from "@/content/menu";
+import { budgets } from "./enquiry-options";
 
 const optionalText = (max: number) => z.string().trim().max(max, `Please keep this under ${max} characters.`).optional().or(z.literal(""));
 

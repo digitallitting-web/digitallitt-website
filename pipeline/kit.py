@@ -267,3 +267,15 @@ def leaves(M, m_list, centre, radius, count, size, seed, squash=1.0, droop=.3):
         m = r.choice(m_list)
         M.face(m, [a, b + sd * w + nrm, t, b], True)
         M.face(m, [a, b, t, b - sd * w + nrm], True)
+
+
+def spline(pts, k=8):
+    """smooth 3D path through the given points"""
+    q = [Vector(pts[0])] + [Vector(p) for p in pts] + [Vector(pts[-1])]
+    out = []
+    for i in range(1, len(q) - 2):
+        a, b, c, d = q[i - 1:i + 3]
+        for j in range(k):
+            t = j / k
+            out.append(.5 * ((2 * b) + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
+    return out + [q[-1]]

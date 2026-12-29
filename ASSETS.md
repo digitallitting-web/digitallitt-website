@@ -1,58 +1,44 @@
 # Asset manifest
 
-Everything on the site is original, generated or openly licensed. Nothing was taken from a stock library, and no client material is shown. The items marked **temporary** stand in for something only Digitallitt can supply.
+Everything on the site is original, generated or openly licensed. Nothing was taken from a stock library, no people are shown, and no client material is shown. The items marked **temporary** stand in for something only Digitallitt can supply.
 
 ## Replace first
 
 | Asset | Where | Status | Replace with |
 | --- | --- | --- | --- |
 | Digitallitt wordmark | `src/components/chrome/Wordmark.tsx`, `src/app/icon.svg` | **Temporary.** Drawn for this project because no logo was supplied | Your logo as SVG. Keep a light version for dark backgrounds |
-| Digitallitt sign on the building | `public/models/street.glb`, node `sign_agency` | **Temporary**, follows the wordmark | A GLB of your logo with the same node name, or run `pipeline/street.py` again |
-| Portfolio | `src/content/work.ts` | **Temporary.** Three demonstrations for a fictional shop, labelled as such | Real projects, approved by the client |
+| Portfolio | `src/content/work.ts` | **Temporary.** Three demonstrations for an invented shop, labelled as such | Real projects, approved by the client |
 | Contact details, WhatsApp, booking | Environment variables | **Missing.** Hidden until set | Your details |
-| Social card | `public/og.jpg` | **Temporary.** A render of the final scene | 1200 x 630 JPG |
 
-## People
+## Photographs
 
-| Asset | Where | Source and licence | To replace |
-| --- | --- | --- | --- |
-| Owner, team and customers (8) | `public/models/{owner,strategist,analyst,designer,director,customer_*}.glb` | Microsoft Rocketbox avatars and motion clips, MIT licence. Fictional people | **Temporary** if you want film-quality characters. Commission or license rigged models and export GLB with the same clip names (`walk`, `idle`, `talk`, `listen`, `present`, `phone`, `sit`) |
+All photographs are computer generated: objects modelled for this project, lit and photographed with a physically based renderer (Blender Cycles). Devices are generic and carry no maker's mark.
 
-They read well at the distances used. They are not digital doubles, so avoid moving the camera closer to a face.
-
-## Places and objects
-
-| Asset | Where | Source | To replace |
-| --- | --- | --- | --- |
-| Street, shop, Digitallitt building and office | `public/models/street.glb`, `light-*.webp` | Modelled and lit for this project | Edit `pipeline/street.py`. New geometry needs new baked light |
-| Ceramics, packaging, stationery, camera, lights, laptop, phone, tablet, map | `public/models/props.glb` | Modelled for this project. Devices are generic | One GLB, one node per object, with the same names |
-| Surface textures | Inside the GLB files | Generated from noise by `pipeline/textures.py` | |
-
-## Photography
-
-All of it is computer generated from the models above. The image descriptions on the site say so where a person is shown.
-
-| File in `public/photos` | Shows | Replace with |
+| File | Shows | Size |
 | --- | --- | --- |
-| `hero`, `hero-portrait` | Opening street | A new render if the scene changes |
-| `after`, `after-portrait` | Final street | Same |
-| `walk.mp4`, `walk.webp` | Owner walking into Digitallitt, used on phones | Same |
-| `agency-office`, `agency-night` | Digitallitt inside and outside | **Temporary.** Photographs of your real office and team |
-| `p-hero`, `p-raw`, `p-vase`, `p-moon`, `p-cups`, `p-table`, `p-pack`, `p-shop`, `p-inside`, `p-owner` | The demonstration shop and its products | Keep while the demonstration stays |
+| `public/scenes/hero.webp` | The brass machine with thirteen objects, one for each service | 1920 x 1080 |
+| `public/scenes/hero.mp4`, `hero-sm.mp4` | The same machine turning. Laid exactly over the still picture, without sound | 8 seconds, looped |
+| `public/scenes/<service>.webp` | The service's still life with the lamp on | 1200 x 1200 |
+| `public/scenes/<service>-off.webp` | The same picture with the lamp off | 760 x 760 |
+| `public/scenes/site-strip.webp` | The example shop's website, scrolling inside the laptop | 700 wide |
+| `public/og.jpg` | Social card | 1200 x 630 |
+| `public/photos/p-*.webp` | Products of the invented shop, used in examples and demonstration projects | up to 1600 wide, `-sm` for small uses |
 
-Product images have two sizes: `name.webp` up to 1600px wide and `name-sm.webp` at 560px. Put originals in `<work_dir>/out/photos` and run `npm run assets:optimise -- <work_dir> images`.
+To replace a photograph, keep its file name and proportions. Then update its description in `src/content/scenes.ts`. The moving details drawn on top of a screen or paper follow the corner positions in `src/content/corners.json`. If a new picture has no matching screen, remove that service's entry in `src/components/scene/Live.tsx`.
 
-## Type, sound and code
+`src/content/hero-film.json` holds the position of each object during the film, so the labels follow them. A new film needs new positions, which `pipeline/stills.py` writes.
+
+## Type, icons and code
 
 | Asset | Licence |
 | --- | --- |
-| Space Grotesk, Manrope (`src/app/fonts`) | SIL Open Font License 1.1 |
-| Liberation Serif, as outlines in the old shop sign | SIL Open Font License 1.1 |
-| Basis Universal transcoder (`public/basis`) | Apache License 2.0 |
-| Icons | Drawn for this project |
+| Hedvig Letters Serif, headings (`src/app/fonts`) | SIL Open Font License 1.1 |
+| Manrope, text and buttons (`src/app/fonts`) | SIL Open Font License 1.1 |
+| WhatsApp symbol (`src/components/ui/WhatsAppIcon.tsx`) | From Simple Icons, CC0 1.0. WhatsApp is a trademark of Meta. It is used only to say where the button leads |
+| Other icons | Drawn for this project |
 
 There is no sound.
 
 ## Platform interfaces
 
-The search, map, social, advertising and messaging screens are illustrations made for this site. They use platform names to describe services. They use no platform logos and imply no partnership. Every figure in them is invented and labelled as a demonstration on the page.
+The search, map, social, advertising and messaging screens are illustrations made for this site. They use platform names to describe services. Apart from the WhatsApp symbol on contact buttons they use no platform logos, and they imply no partnership. Every figure in them is invented and labelled as an example on the page.

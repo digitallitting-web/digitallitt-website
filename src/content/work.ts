@@ -1,6 +1,6 @@
 /**
  * Portfolio. No client has been supplied yet, so the only entries are demonstrations built around the
- * fictional shop from the homepage. They are labelled as such everywhere they appear.
+ * invented shop seen in the example interfaces. They are labelled as such everywhere they appear.
  * To publish real work, add entries with `demonstration: false` (see README, "Adding a case study").
  */
 export type Project = {
@@ -27,7 +27,7 @@ export const projects: Project[] = [
     slug: "demo-brand-identity",
     client: "Your Business",
     title: "A brand that starts with a bowl",
-    summary: "Logo, colour, packaging and guidelines for a homeware shop.",
+    summary: "Logo, color, packaging and guidelines for a homeware shop.",
     disciplines: ["Brand identity", "Packaging", "Guidelines"],
     services: ["branding-creative-design", "digital-strategy-consulting"],
     demonstration: true,
@@ -37,11 +37,11 @@ export const projects: Project[] = [
     brief: "Imagine a shop with loyal regulars, a tired sign and no two pieces of packaging that match. The products are distinctive. Nothing around them is.",
     approach: [
       { title: "One idea", text: "A bowl with a sun resting in it. It says handmade and everyday, and it can be drawn from two circles." },
-      { title: "Three colours", text: "Kiln orange, bottle green from the existing shopfront, and the chalk white of unglazed clay." },
+      { title: "Three colors", text: "Kiln orange, bottle green from the existing shopfront, and the chalk white of unglazed clay." },
       { title: "One system", text: "The same mark, type and spacing on the sign, the box, the card and the website." },
     ],
     gallery: [
-      { src: "/photos/p-shop.webp", alt: "The shopfront with its new illuminated sign", wide: true },
+      { src: "/scenes/branding.webp", alt: "Guidelines, box, bag, mug and cards with the finished identity", wide: true },
       { src: "/photos/p-moon.webp", alt: "Chalk white moon jar on a plinth against deep green" },
       { src: "/photos/p-vase.webp", alt: "Green glazed vase on a sand backdrop" },
     ],
@@ -65,8 +65,8 @@ export const projects: Project[] = [
     ],
     gallery: [
       { src: "/photos/p-table.webp", alt: "Table laid with handmade plates, bowls and cups, seen from above", wide: true },
-      { src: "/photos/p-cups.webp", alt: "A stack of glazed cups in four colours" },
-      { src: "/photos/p-owner.webp", alt: "The owner behind the counter of the shop" },
+      { src: "/photos/p-cups.webp", alt: "A stack of glazed cups in four colors" },
+      { src: "/scenes/website.webp", alt: "The website on a laptop and a phone" },
     ],
   },
   {
@@ -77,8 +77,8 @@ export const projects: Project[] = [
     disciplines: ["Content", "Social", "Paid media"],
     services: ["social-media-marketing", "performance-marketing", "content-creative-production"],
     demonstration: true,
-    cover: "/photos/p-inside.webp",
-    coverAlt: "The owner at the counter with shelves of ceramics behind",
+    cover: "/photos/p-shelf.webp",
+    coverAlt: "The new range on wooden shelves: vases, bowls and cups in five glazes",
     tone: "chalk",
     brief: "A new range needs an audience before it needs a price list. The most interesting thing the shop does happens where nobody can see it.",
     approach: [
@@ -87,7 +87,7 @@ export const projects: Project[] = [
       { title: "Bring people back", text: "Those who watched to the end are invited to the opening first." },
     ],
     gallery: [
-      { src: "/photos/p-hero.webp", alt: "Finished range photographed in the studio", wide: true },
+      { src: "/scenes/marketing.webp", alt: "A phone playing the campaign video, surrounded by ceramic hearts", wide: true },
       { src: "/photos/p-raw.webp", alt: "The same set before grading, with the studio visible around it" },
       { src: "/photos/p-cups.webp", alt: "Glazed cups from the new range" },
     ],

@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { demo } from "@/config/site";
-import { count, useCue } from "@/components/journey/clock";
+import { count, useCue } from "./clock";
 import { Icon, type IconName } from "./parts";
 
 const quads: { k: string; icon: IconName; title: string; rows: [string, string][]; cls: string }[] = [

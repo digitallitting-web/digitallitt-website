@@ -26,10 +26,13 @@ export const site = {
   },
 } as const;
 
-export const whatsappLink = (text = "Hi Digitallitt, I'd like to talk about growing my business.") =>
-  site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}` : undefined;
+/** set only for preview builds: WhatsApp then opens without a recipient, so the flow can be tried before the number is known */
+export const preview = process.env.NEXT_PUBLIC_PREVIEW === "1";
 
-/** The demonstration client that stars in the journey. Change it here and every interface follows. */
+export const whatsappLink = (text = "Hi Digitallitt, I'd like to talk about growing my business.") =>
+  site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}` : preview ? `https://wa.me/?text=${encodeURIComponent(text)}` : undefined;
+
+/** The demonstration client in every example interface and photograph. Change it here and the interfaces follow. */
 export const demo = {
   name: "Your Business",
   sign: "YOUR BUSINESS",

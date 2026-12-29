@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { demo } from "@/config/site";
-import { useCue } from "@/components/journey/clock";
+import { useCue } from "./clock";
 import { Mark } from "./parts";
 
 const draw = (els: HTMLElement[]) => (els as unknown as SVGGeometryElement[]).forEach((e) => e.setAttribute("pathLength", "1"));
@@ -39,29 +39,6 @@ export function LogoConstruction({ from = 2.2, to = 2.62, solid = false }: { fro
     </div>
   );
 }
-
-export function TypeSpecimen({ from = 2.42, to = 2.66 }: { from?: number; to?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useCue(ref, from, to, (tl, $) => {
-    tl.from($(".big"), { yPercent: 40, opacity: 0, duration: 0.4 }, 0.05).from($(".ln"), { yPercent: 100, opacity: 0, duration: 0.3, stagger: 0.08 }, 0.3);
-  });
-  return (
-    <div ref={ref} className="@container size-full"><div className="flex size-full flex-col justify-between overflow-hidden rounded-2xl bg-chalk p-[min(1.5rem,9cqw)] text-bottle">
-      <p className="big font-display text-[min(150px,56cqw)] font-bold leading-[.8] tracking-[-.06em]">Aa</p>
-      <div className="font-display">
-        <p className="ln overflow-hidden text-[23px] font-semibold leading-tight tracking-tight">{demo.name}</p>
-        <p className="ln break-all text-[clamp(13px,4.2cqw,15px)] leading-snug opacity-80">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz 0123456789</p>
-      </div></div>
-    </div>
-  );
-}
-
-export const palette = [
-  { name: "Kiln", hex: "#EE5A2C", ink: "#07070b" },
-  { name: "Bottle", hex: "#16372E", ink: "#F4F0E6" },
-  { name: "Chalk", hex: "#F4F0E6", ink: "#16372E" },
-  { name: "Clay", hex: "#C9A77C", ink: "#16372E" },
-];
 
 export function Lockup({ className = "" }: { className?: string }) {
   return (
