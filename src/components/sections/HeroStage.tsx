@@ -58,7 +58,7 @@ export function HeroStage() {
   };
   return (
     <>
-      <video ref={video} className="hero-film object-fill" style={{ left: `${left * 100}%`, top: `${top * 100}%`, width: `${width * 100}%`, height: `${height * 100}%` }} src={src} muted loop playsInline preload="auto" aria-hidden tabIndex={-1} />
+      <video ref={video} className="hero-film object-fill" style={{ left: `${left * 100}%`, top: `${top * 100}%`, width: `${width * 100}%`, height: `${height * 100}%` }} src={src} muted loop playsInline preload="auto" aria-hidden tabIndex={-1} onError={() => setSrc(undefined)} />
       <div ref={box} className="absolute inset-0 z-[1] hidden lg:block">
         <nav aria-label="Services in the picture">
           {labels.map((l) => (
