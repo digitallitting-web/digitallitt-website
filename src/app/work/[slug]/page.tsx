@@ -34,7 +34,7 @@ export default async function CaseStudy({ params }: Props) {
           </dl>
         </div>
       </header>
-      <div className="wrap mt-8"><div className="relative aspect-[4/3] overflow-hidden rounded-2xl md:aspect-[2.2/1]"><Image src={p.cover} alt={p.coverAlt} fill priority sizes="(min-width: 1472px) 1330px, 92vw" className="object-cover" /></div></div>
+      <div className="wrap mt-8"><div className="relative aspect-[4/3] overflow-hidden rounded-2xl md:aspect-[2.2/1]"><Image src={p.cover} alt={p.coverAlt} fill priority sizes="(min-width: 1472px) 1330px, 92vw" className="object-cover" style={{ objectPosition: `50% ${p.coverAt ?? "50%"}` }} /></div></div>
       <section className="wrap grid gap-x-16 gap-y-9 py-14 lg:grid-cols-[1fr_1.55fr]">
         <div><h2 className="t-2">The brief</h2><p className="lede mt-5 max-w-[42ch]">{p.brief}</p></div>
         <ol className="border-t border-soft/15">
@@ -42,7 +42,7 @@ export default async function CaseStudy({ params }: Props) {
         </ol>
       </section>
       <div className="wrap grid gap-6 md:grid-cols-2">
-        {p.gallery.map((g) => <div key={g.src} className={`relative overflow-hidden rounded-2xl ${g.wide ? "aspect-[3/2] md:col-span-2 md:aspect-[2.2/1]" : "aspect-[4/3]"}`}><Image src={g.src} alt={g.alt} fill sizes={g.wide ? "92vw" : "(min-width: 768px) 46vw, 92vw"} className="object-cover" /></div>)}
+        {p.gallery.map((g) => <div key={g.src} className={`relative overflow-hidden rounded-2xl ${g.wide ? "aspect-[3/2] md:col-span-2 md:aspect-[2.2/1]" : "aspect-[4/3]"}`}><Image src={g.src} alt={g.alt} fill sizes={g.wide ? "92vw" : "(min-width: 768px) 46vw, 92vw"} className="object-cover" style={{ objectPosition: `50% ${g.at ?? "50%"}` }} /></div>)}
       </div>
       {p.results && p.results.length > 0 && (
         <section className="wrap pt-24"><h2 className="t-2">Results</h2><dl className="mt-8 grid gap-8 sm:grid-cols-3">{p.results.map((r) => <div key={r.label}><dd className="t-1">{r.value}</dd><dt className="mt-2 font-bold">{r.label}</dt><dd className="text-[.95rem] text-mute">Source: {r.source}</dd></div>)}</dl></section>

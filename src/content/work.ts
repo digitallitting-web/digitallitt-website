@@ -13,10 +13,12 @@ export type Project = {
   demonstration: boolean;
   cover: string;
   coverAlt: string;
+  /** height in the picture that stays in view when it is cropped wide, for example "62%" */
+  coverAt?: string;
   tone: "persimmon" | "green" | "chalk";
   brief: string;
   approach: { title: string; text: string }[];
-  gallery: { src: string; alt: string; wide?: boolean }[];
+  gallery: { src: string; alt: string; wide?: boolean; at?: string }[];
   /** only ever filled with figures the client has approved for publication */
   results?: { value: string; label: string; source: string }[];
   quote?: { text: string; name: string; role: string };
@@ -33,6 +35,7 @@ export const projects: Project[] = [
     demonstration: true,
     cover: "/photos/p-pack.webp",
     coverAlt: "Packaging box, shopping bag, mug and business card carrying the demonstration brand's bowl-and-sun mark",
+    coverAt: "74%",
     tone: "persimmon",
     brief: "Imagine a shop with loyal regulars, a tired sign and no two pieces of packaging that match. The products are distinctive. Nothing around them is.",
     approach: [
@@ -41,7 +44,7 @@ export const projects: Project[] = [
       { title: "One system", text: "The same mark, type and spacing on the sign, the box, the card and the website." },
     ],
     gallery: [
-      { src: "/scenes/branding.webp", alt: "Guidelines, box, bag, mug and cards with the finished identity", wide: true },
+      { src: "/scenes/performance.webp", alt: "A framed poster that carries the finished identity, lit by three brass lamps", wide: true, at: "27%" },
       { src: "/photos/p-moon.webp", alt: "Chalk white moon jar on a plinth against deep green" },
       { src: "/photos/p-vase.webp", alt: "Green glazed vase on a sand backdrop" },
     ],
@@ -65,7 +68,7 @@ export const projects: Project[] = [
     ],
     gallery: [
       { src: "/photos/p-table.webp", alt: "Table laid with handmade plates, bowls and cups, seen from above", wide: true },
-      { src: "/photos/p-cups.webp", alt: "A stack of glazed cups in four colors" },
+      { src: "/photos/p-cups.webp", alt: "Glazed cups in five colors" },
       { src: "/scenes/website.webp", alt: "The website on a laptop and a phone" },
     ],
   },
@@ -87,7 +90,7 @@ export const projects: Project[] = [
       { title: "Bring people back", text: "Those who watched to the end are invited to the opening first." },
     ],
     gallery: [
-      { src: "/scenes/marketing.webp", alt: "A phone playing the campaign video, surrounded by ceramic hearts", wide: true },
+      { src: "/scenes/marketing.webp", alt: "A phone playing the campaign video, surrounded by ceramic hearts", wide: true, at: "62%" },
       { src: "/photos/p-raw.webp", alt: "The same set before grading, with the studio visible around it" },
       { src: "/photos/p-cups.webp", alt: "Glazed cups from the new range" },
     ],

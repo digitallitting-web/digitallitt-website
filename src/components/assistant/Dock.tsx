@@ -13,6 +13,7 @@ const wa = Boolean(whatsappLink());
 export function AssistantDock() {
   const [request, setRequest] = useState<(Request & { n: number }) | null>(null);
   const [open, setOpen] = useState(false);
+  const [aside, setAside] = useState(false);
   const from = useRef<HTMLElement | null>(null), count = useRef(0);
   useEffect(() => onOpen((r) => {
     from.current = document.activeElement as HTMLElement | null;
@@ -20,11 +21,23 @@ export function AssistantDock() {
     setOpen(true);
     track("assistant_open", { place: r.place, tab: r.tab });
   }), []);
+  // on a phone the buttons step aside while someone reads down the page, and come back on the way up or at the end
+  useEffect(() => {
+    let last = scrollY;
+    const move = () => {
+      const y = scrollY, end = y + innerHeight > document.documentElement.scrollHeight - 80;
+      if (Math.abs(y - last) < 12 && !end) return;
+      setAside(innerWidth < 640 && y > last && y > 240 && !end);
+      last = y;
+    };
+    addEventListener("scroll", move, { passive: true });
+    return () => removeEventListener("scroll", move);
+  }, []);
   const show = (tab: Request["tab"]) => { from.current = document.activeElement as HTMLElement | null; setRequest({ tab, place: "dock", n: ++count.current }); setOpen(true); track("assistant_open", { place: "dock", tab }); };
   const close = () => { setOpen(false); from.current?.focus({ preventScroll: true }); };
   return (
     <aside aria-label="Quick help" className="print:hidden">
-      <div className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,calc(var(--gutter)-4.5rem))] z-40 flex flex-col items-end gap-2.5 sm:flex-row sm:items-center transition-[opacity,visibility] duration-200 ${open ? "invisible opacity-0" : ""}`}>
+      <div className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,calc(var(--gutter)-4.5rem))] z-40 flex flex-col items-end gap-2.5 sm:flex-row sm:items-center transition-[opacity,visibility,translate] duration-300 focus-within:translate-x-0 ${open ? "invisible opacity-0" : aside ? "translate-x-24" : ""}`}>
         {wa && (
           <button type="button" onClick={() => show("whatsapp")} className="grid size-12 place-items-center rounded-full bg-[#25d366] sm:size-[3.25rem] text-[#06281a] shadow-[0_8px_30px_rgb(0_0_0/.45)] transition-transform hover:scale-105" aria-label="Chat on WhatsApp">
             <WhatsAppIcon className="size-[1.6rem]" />
