@@ -106,32 +106,6 @@ p { text-wrap: pretty; }
 html:not(.motion) { scroll-behavior: auto; }
 html:not(.motion) :is(*, *::before, *::after) { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
 
-/* ---------- opening ---------- */
-.hero { position: relative; overflow: hidden; background: #0a0720; }
-/* the picture is always 16:9 and always covers its box; the machine stands at its right */
-.hero-box { position: absolute; right: 0; width: 100%; aspect-ratio: 16 / 9; }
-.hero-box img, .hero-film { position: absolute; }
-.hero-film { opacity: 0; transition: opacity 1.2s ease; -webkit-mask: linear-gradient(90deg, transparent, #000 .7%); mask: linear-gradient(90deg, transparent, #000 .7%); }
-.hero-film[data-on] { opacity: 1; }
-.hero-label { position: absolute; translate: -50% 0; white-space: nowrap; padding: .16rem .6rem .2rem; border-radius: 99px; background: rgb(10 7 28 / .74); color: #fff; font-size: .8rem; font-weight: 600; line-height: 1.35; transition: background-color .2s, color .2s; }
-.hero-pause { position: absolute; z-index: 2; right: var(--gutter); bottom: 1.25rem; }
-@media (min-width: 1024px) { .hero-pause { right: auto; left: var(--gutter); bottom: 1.5rem; } }
-@media (min-width: 1200px) and (min-height: 640px) { [data-screens] .hero-pause { display: none; } }
-.hero-label:hover, .hero-label:focus-visible { background: #fff; color: var(--color-obsidian); z-index: 2; }
-@media (max-width: 1023px) {
-  .hero-frame { position: relative; height: 84vw; max-height: 52svh; overflow: hidden; }
-  .hero-box { width: 166.7vw; top: 50%; translate: 0 -50%; }
-  .hero-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(8 7 14 / .55), transparent 26%, transparent 72%, #0a0720); }
-  .hero { background: linear-gradient(#0a0720 60%, var(--color-obsidian)); }
-}
-@media (min-width: 640px) and (max-width: 1023px) { .hero-box { width: 130vw; } }
-@media (min-width: 1024px) {
-  .hero { height: 100svh; min-height: 34rem; }
-  .hero-frame { position: absolute; inset: 0; container-type: size; }
-  .hero-box { width: max(100cqw, 177.78cqh); top: 50%; translate: 0 -50%; }
-  .hero-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(8 7 14 / .6), transparent 17%, transparent 72%, rgb(8 7 14 / .55) 92%, var(--color-obsidian)), linear-gradient(90deg, rgb(8 7 26 / .82) 8%, rgb(8 7 26 / .5) 34%, transparent 50%); }
-}
-
 /* ---------- photographs that light up ---------- */
 .tile { position: relative; container-type: inline-size; width: 100%; aspect-ratio: 1; overflow: hidden; background: #0b0a2a; }
 /* the picture stays square and keeps the table in view however the tile is cropped */

@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useMotion } from "@/components/motion/motion";
 import { Arrow } from "@/components/ui/Arrow";
 import { menu, menuBySlug } from "@/content/menu";
@@ -21,10 +21,10 @@ const wire = (pts: [number, number][]) => pts.map(([x, y], i) => {
 }).join("");
 
 /** Thirteen services hang as unlit lamps. Choose what you want, and the ones we would switch on light up in order. */
-export function Plan({ h: H = "h2" }: { h?: "h2" | "h1" }) {
+export function Plan({ h: H = "h2", trail }: { h?: "h2" | "h1"; trail?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null), on = useMotion();
   const [at, setAt] = useState(0), [mine, setMine] = useState(false), [seen, setSeen] = useState(false);
-  const path = goals[at].path;
+  const path = goals[at].path, L = H === "h1" ? "h2" : "h3";
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => { ref.current!.toggleAttribute("data-on", e.isIntersecting); if (e.isIntersecting) setSeen(true); }, { threshold: 0.3 });
     io.observe(ref.current!);
@@ -44,7 +44,8 @@ export function Plan({ h: H = "h2" }: { h?: "h2" | "h1" }) {
   return (
     <div ref={ref} className="plan" data-seen={seen || undefined}>
       <div className="plan-ask">
-        <H id="plan-title"><span className="seg-label">Our services<span className="sr-only">: </span></span><span className="t-1 mt-2 block">What would you like to happen?</span></H>
+        {trail && <div className="mb-3">{trail}</div>}
+        <H id="plan-title"><span className="seg-label">Digital marketing services<span className="sr-only">: </span></span><span className="t-1 mt-2 block">What would you like to happen?</span></H>
         <p className="lede mt-3 max-w-[40ch]">Pick a wish. The services we would switch on for it light up, in the order we would do them.</p>
         <ul className="plan-goals" onPointerDown={() => setMine(true)}>
           {goals.map((g, i) => <li key={g.want}><button type="button" aria-pressed={i === at} onClick={() => { setMine(true); setAt(i); track("plan_goal", { goal: g.want }); }}>{g.want}</button></li>)}
@@ -71,7 +72,7 @@ export function Plan({ h: H = "h2" }: { h?: "h2" | "h1" }) {
                   <Image src={`/scenes/${m.scene}.webp`} alt="" width={320} height={320} sizes="(min-width: 1024px) 160px, 100px" className="lit" />
                 </span>
                 {k >= 0 && <span key={`${at}`} className="lamp-no font-display"><span className="sr-only">Step </span>{k + 1}</span>}
-                <h3><Link href={`/services/${m.slug}`}>{m.short}{m.name !== m.short && <span className="sr-only">: {m.name}</span>}</Link></h3>
+                <L><Link href={`/services/${m.slug}`}>{m.short}{m.name !== m.short && <span className="sr-only">: {m.name}</span>}</Link></L>
                 <p>{m.line}</p>
               </li>
             );

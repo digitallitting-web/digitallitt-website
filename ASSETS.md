@@ -8,7 +8,8 @@ Everything on the site is original, generated or openly licensed. Nothing was ta
 | --- | --- | --- | --- |
 | Digitallitt wordmark | `src/components/chrome/Wordmark.tsx`, `src/app/icon.svg` | **Temporary.** Drawn for this project because no logo was supplied | Your logo as SVG. Keep a light version for dark backgrounds |
 | Portfolio | `src/content/work.ts` | **Temporary.** Three demonstrations for an invented shop, labelled as such | Real projects, approved by the client |
-| Contact details, WhatsApp, booking | Environment variables | **Missing.** Hidden until set | Your details |
+| Email, phone, address, booking | Environment variables | **Missing.** Hidden until set | Your details |
+| Industries | `src/content/home.ts` | **Draft.** Eight common trades, chosen without a brief | The trades you want to be known for |
 
 ## Photographs
 
@@ -16,8 +17,6 @@ All photographs are computer generated: objects modelled for this project, lit a
 
 | File | Shows | Size |
 | --- | --- | --- |
-| `public/scenes/hero.webp` | The brass machine with thirteen objects, one for each service | 1920 x 1080 |
-| `public/scenes/hero.mp4`, `hero-sm.mp4` | The same machine turning. Laid exactly over the still picture, without sound | 8 seconds, looped |
 | `public/scenes/<service>.webp` | The service's still life with the lamp on | 1200 x 1200 |
 | `public/scenes/<service>-off.webp` | The same picture with the lamp off | 760 x 760 |
 | `public/scenes/site-strip.webp` | The example shop's website, scrolling inside the laptop | 700 wide |
@@ -26,7 +25,9 @@ All photographs are computer generated: objects modelled for this project, lit a
 
 To replace a photograph, keep its file name and proportions. Then update its description in `src/content/scenes.ts`. The moving details drawn on top of a screen or paper follow the corner positions in `src/content/corners.json`. If a new picture has no matching screen, remove that service's entry in `src/components/scene/Live.tsx`.
 
-`src/content/hero-film.json` holds the position of each object during the film, so the labels follow them. A new film needs new positions, which `pipeline/stills.py` writes.
+## Drawings
+
+The banner film, the street of industries, the three circles and the drawings on the team cards are code, not video or image files. They are in `src/components/banner`, `home` and `about`. The colours of the film are in the list at the top of `src/components/banner/film.ts`, so a brand kit can replace them in one place.
 
 ## Type, icons and code
 

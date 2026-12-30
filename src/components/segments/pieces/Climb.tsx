@@ -21,7 +21,6 @@ export default function Climb() {
     list.current!.childNodes.forEach((n, i) => {
       const k = i + 1, y = (k + smooth(k + 1 - p) - p) * ROW, li = n as HTMLElement;
       li.style.transform = `translateY(${y.toFixed(3)}rem)`;
-      li.style.opacity = `${Math.max(0, 1 - Math.abs(y) / 17).toFixed(2)}`;
     });
     did.current!.childNodes.forEach((n, i) => (n as HTMLElement).toggleAttribute("data-done", c > work[i][1] + 0.5 && c < 12.4));
   }, 11);

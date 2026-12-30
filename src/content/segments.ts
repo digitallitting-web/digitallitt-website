@@ -1,6 +1,6 @@
 import type { SceneId } from "./scenes";
 
-/** The homepage segments: one full screen for every service, in the order a business needs them. */
+/** One animated screen for every service. Shown side by side on the services page and as the opening of the service's own page. */
 export type Segment = { id: SceneId; slug: string; /** the service, in the words people search for */ service: string; title: string; text: string; note?: string };
 
 const figures = "Demonstration figures, not client results.";
@@ -19,7 +19,6 @@ export const segments: Record<SceneId, Segment> = {
   crm: { id: "crm", slug: "crm-marketing-automation", service: "CRM & Marketing Automation", title: "Never Let an Opportunity Slip Away.", text: "Connect marketing and sales with intelligent workflows that help nurture leads, improve response times, and increase conversion opportunities.", note: "WhatsApp messages only go to people who opted in." },
   analytics: { id: "analytics", slug: "analytics-reporting", service: "Analytics, Reporting & Growth Optimization", title: "Growth You Can Actually Measure.", text: "Understand what’s working, identify new opportunities, and continuously improve your marketing performance.", note: figures },
 };
-export const segmentOrder: SceneId[] = ["strategy", "branding", "local", "seo", "website", "content", "management", "marketing", "performance", "conversion", "leads", "crm", "analytics"];
 
 /** what a visitor may want, and the services we would switch on for it, in that order */
 export const goals: { want: string; path: SceneId[] }[] = [

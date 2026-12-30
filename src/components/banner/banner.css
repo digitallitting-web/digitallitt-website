@@ -1,0 +1,41 @@
+/* ---------- the banner: one framed screen that changes its colour with the film ---------- */
+.bn-hold { padding: var(--header) .6rem .6rem; background: var(--color-obsidian); }
+.bn { position: relative; isolation: isolate; container-type: size; overflow: hidden; height: calc(100svh - var(--header) - .6rem); min-height: 36rem; max-height: 62rem; border-radius: 1.75rem; }
+.bn-layer { position: absolute; inset: 0; background: var(--bg); color: var(--ink); }
+.bn-then { z-index: 2; pointer-events: none; will-change: clip-path; }
+.bn-stage { position: absolute; z-index: 1; overflow: visible; width: min(88cqw, 47cqh); aspect-ratio: 1; left: 50%; top: 1.5cqh; translate: -50% 0; pointer-events: none; }
+.bn-then ~ .bn-stage { z-index: 3; }
+.bn-stage [data-scene]:not([data-live]) { display: none; }
+.bn-serif { font-family: var(--font-display); letter-spacing: -.02em; }
+.bn-sans { font-family: var(--font-sans); letter-spacing: -.01em; }
+
+.bn-copy { position: absolute; inset: auto 0 0; padding: 0 1.35rem 1.1rem; display: flex; flex-direction: column; }
+/* the scene list and the buttons lie above the pictures and can always be reached */
+.bn-here { z-index: auto; } .bn-here .bn-copy { z-index: 2; }
+.bn-title { font-family: var(--font-display); font-size: clamp(2.15rem, 10.2cqw, 3.4rem); line-height: 1; letter-spacing: -.026em; text-wrap: balance; }
+.bn-lede { margin-top: .9rem; max-width: 40ch; font-size: clamp(1rem, 1.2vw, 1.2rem); line-height: 1.45; font-weight: 500; text-wrap: pretty; }
+/* the two copies must change colour in the same moment, so no fading here */
+.bn .btn { transition: box-shadow .35s; }
+.bn-buttons { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+.bn-main { background: var(--ink); color: var(--bg); } .bn-main:hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 28%, transparent); }
+.bn-side { border: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent); } .bn-side:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); border-color: var(--ink); }
+.bn :focus-visible { outline-color: currentColor; }
+
+.bn-copy::before { content: ""; position: absolute; z-index: -1; inset: -3.5rem 0 0; background: linear-gradient(0deg, var(--bg) 72%, transparent); }
+.bn-acts { margin-top: 1.35rem; padding-left: 3.3rem; padding-right: 3.6rem; display: grid; grid-template-columns: repeat(7, 1fr); gap: .35rem; }
+.bn-acts button { width: 100%; min-height: 2.5rem; display: grid; align-content: center; gap: .5rem; text-align: left; font-weight: 700; font-size: .92rem; opacity: .88; transition: opacity .3s; } .bn-acts [data-now] button, .bn-acts button:hover { opacity: 1; }
+.bn-acts i { display: block; height: 3px; border-radius: 9px; overflow: hidden; background: color-mix(in srgb, var(--ink) 30%, transparent); } .bn-acts b { display: block; height: 100%; background: var(--ink); transform-origin: 0; transform: scaleX(var(--p, 0)); }
+.bn-acts span { white-space: nowrap; }
+.bn-pause { position: absolute; z-index: 4; left: 1.35rem; bottom: 1.05rem; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: 99px; background: rgb(11 9 24 / .82); color: #fff; }
+@media (max-width: 1023px) { .bn-acts span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (min-width: 640px) and (max-width: 1023px) { .bn-copy { padding: 0 3rem 1.6rem; } .bn-stage { width: min(80cqw, 56cqh); } .bn-title { font-size: clamp(3rem, 7.6cqw, 4.4rem); } .bn-pause { left: 3rem; bottom: 1.55rem; } .bn-acts { padding-right: 9rem; } }
+@media (min-width: 1024px) {
+  .bn-hold { padding-inline: .9rem; padding-bottom: .9rem; } .bn { height: calc(100svh - var(--header) - .9rem); min-height: 30rem; max-height: none; border-radius: 2.25rem; }
+  .bn-stage { width: min(82cqh, 47cqw); left: 72%; top: 47%; translate: -50% -50%; }
+  .bn-copy { inset: 0; padding: 0 calc(var(--gutter) - .9rem) 1.35rem; justify-content: flex-end; } 
+  .bn-title { margin-block: auto 0; font-size: clamp(3rem, min(6.1cqw, 13cqh), 7rem); max-width: 6.6em; } .bn-lede { margin-top: 1.4rem; max-width: 37ch; } .bn-buttons { margin-top: 1.8rem; }
+  .bn-acts { margin-top: auto; gap: .8rem; padding-right: calc(15.5rem - var(--gutter)); padding-left: 3.6rem; }
+  .bn-copy::before { inset: 0 50% 0 0; background: linear-gradient(90deg, var(--bg) 46%, transparent 92%); }
+  .bn-pause { left: calc(var(--gutter) - .9rem); bottom: 1.35rem; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) { .bn-acts { padding-right: 1rem; } }

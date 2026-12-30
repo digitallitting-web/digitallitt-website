@@ -1,4 +1,4 @@
-/** Questions people ask before choosing an agency. Shown on the homepage and used by the assistant. */
+/** Questions people ask before choosing an agency. Shown on the contact page and used by the assistant. */
 export const generalFaqs: { q: string; a: string }[] = [
   { q: "What does a digital marketing agency do?", a: "A digital marketing agency helps a business get found, chosen and contacted online. Digitallitt covers the whole path: strategy, branding, websites, content, SEO, social media, advertising, lead generation, CRM automation and reporting. You can use one service or connect several." },
   { q: "Which digital marketing service should I start with?", a: "Start where customers are being lost today. If few people find you, begin with SEO or local SEO. If they visit but do not enquire, improve the website and conversion. If enquiries go cold, set up a CRM. The first conversation is about finding that point." },

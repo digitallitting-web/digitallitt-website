@@ -1,0 +1,65 @@
+/* ---------- who we are: three lights that make white ---------- */
+.who { position: relative; overflow: clip; padding-block: 4rem; background: var(--color-obsidian); }
+.who-in { display: grid; gap: 2.75rem; align-items: center; }
+.who-facts { margin-top: 1.9rem; display: flex; gap: clamp(1.5rem, 4vw, 3.5rem); } .who-facts dt { font-family: var(--font-display); font-size: clamp(2.6rem, 4.6vw, 4.2rem); line-height: 1; } .who-facts dd { margin-top: .35rem; max-width: 17ch; color: var(--color-mute); line-height: 1.35; }
+.mixlights { position: relative; width: min(100%, 25rem, 48svh); aspect-ratio: 1; margin-inline: auto; isolation: isolate; container-type: inline-size; }
+.mixlights i { position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%; mix-blend-mode: screen; left: 19%; top: 19%; translate: calc(cos(var(--at)) * 17cqw) calc(sin(var(--at)) * 17cqw); }
+.mixlights i:nth-child(1) { background: #f0522a; --at: -90deg; } .mixlights i:nth-child(2) { background: #10b877; --at: 150deg; } .mixlights i:nth-child(3) { background: #4b3dff; --at: 30deg; }
+.mixlights b { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-family: var(--font-display); font-weight: 400; padding-bottom: 5%; font-size: 6.6cqw; line-height: 1; color: #17102c; }
+.motion .who .mixlights i { translate: calc(cos(var(--at)) * 74cqw) calc(sin(var(--at)) * 74cqw); opacity: 0; transition: translate 1.7s cubic-bezier(.3, 1.25, .4, 1), opacity .8s; transition-delay: calc((var(--n, 0)) * .14s + .1s); } .mixlights i:nth-child(2) { --n: 1; } .mixlights i:nth-child(3) { --n: 2; }
+.motion .who[data-seen] .mixlights i { translate: calc(cos(var(--at)) * 17cqw) calc(sin(var(--at)) * 17cqw); opacity: 1; } .motion .who[data-on] .mixlights i { animation: drift 7s calc(var(--n, 0) * -2.3s) ease-in-out infinite alternate; } @keyframes drift { from { scale: .985; rotate: -6deg; transform: translate(-1.2cqw, .8cqw); } to { scale: 1.03; transform: translate(1.2cqw, -1cqw); } }
+.motion .who .mixlights b { opacity: 0; transition: opacity .8s 1.5s; } .motion .who[data-seen] .mixlights b { opacity: 1; }
+@media (min-width: 1024px) { .who { min-height: 100svh; display: grid; align-content: center; padding-block: calc(var(--header) + 1rem) 2rem; } .who-in { grid-template-columns: 1.1fr 1fr; gap: 3rem; } .mixlights { width: min(100%, 38rem, 72svh); } }
+
+/* ---------- what we do: four sentences ---------- */
+.offer { --bg: #f5efe3; --ink: #17102c; position: relative; background: var(--bg); color: var(--ink); transition: background-color .55s, color .4s; }
+.offer-box { position: relative; padding-block: 3.75rem; }
+.offer-label, .ind-label, .ask-label { font-family: var(--font-sans); font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+.offer-text { margin-top: 1.4rem; font-family: var(--font-display); font-size: clamp(1.72rem, min(3.55vw, 6.4svh), 3.75rem); line-height: 1.26; letter-spacing: -.02em; } .offer-text p { text-wrap: wrap; } .offer-text p + p { margin-top: .42em; }
+.offer-text p { color: color-mix(in srgb, var(--ink) 72%, var(--bg)); }
+.offer-text a { color: var(--ink); transition: opacity .3s; } .offer-word { background: linear-gradient(currentColor, currentColor) 0 94% / 100% .055em no-repeat; transition: background-size .5s var(--ease-out-soft); }
+.offer-pic { display: inline-block; vertical-align: -.09em; width: .84em; height: .84em; margin-right: .16em; border-radius: 99px; overflow: hidden; transition: width .5s var(--ease-out-soft); } .offer-pic img { width: 100%; height: 100%; object-fit: cover; }
+[data-at] .offer-text a:not([data-now]) { opacity: .62; } .offer-text a[data-now] .offer-pic { width: 1.5em; }
+.offer-foot { margin-top: 1.6rem; font-weight: 600; font-size: 1.05rem; min-height: 1.6em; }
+.offer-float { position: absolute; z-index: 3; left: 0; top: 0; width: 0; height: 0; pointer-events: none; } .offer-float img { position: absolute; width: 260px; height: 260px; max-width: none; left: -130px; top: -130px; object-fit: cover; border-radius: 1.6rem; box-shadow: 0 24px 60px rgb(10 5 30 / .35); }
+.motion .offer-float img { animation: pic-in .5s var(--ease-out-soft); } @keyframes pic-in { from { scale: .6; rotate: -9deg; opacity: 0; } }
+.motion .offer .offer-text a { opacity: 0; } .motion .offer[data-seen] .offer-text a { opacity: 1; transition: opacity .5s calc(var(--i) * 80ms + 120ms); } .motion .offer[data-seen] [data-at] .offer-text a:not([data-now]) { opacity: .62; transition-delay: 0s; }
+.motion .offer .offer-pic { width: 0; margin-right: 0; } .motion .offer[data-seen] .offer-pic { width: .84em; margin-right: .16em; transition: width .7s calc(var(--i) * 80ms + 250ms) var(--ease-out-soft), margin .7s calc(var(--i) * 80ms + 250ms); } .motion .offer[data-seen] a[data-now] .offer-pic { width: 1.5em; transition-delay: 0s; }
+@media (min-width: 1024px) { .offer-box { min-height: 100svh; display: grid; align-content: center; padding-block: calc(var(--header) + .5rem) 1.5rem; } }
+
+/* ---------- industries: the street ---------- */
+.ind { position: relative; overflow: clip; display: flex; flex-direction: column; background: var(--sky); color: #17102c; transition: background-color .9s; padding-top: 3.75rem; }
+.ind-say { margin-top: .7rem; min-height: 13.5rem; } .ind-aim { margin-top: .55rem; font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.35; font-weight: 600; } .ind-start { margin-top: .6rem; max-width: 46ch; } .ind-start a { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .2em; } .ind-start a:hover { text-decoration-thickness: 3px; }
+.motion .ind-say > * { animation: late .55s var(--ease-out-soft) backwards; } .motion .ind-say > :nth-child(2) { animation-delay: .08s; } .motion .ind-say > :nth-child(3) { animation-delay: .16s; }
+/* pavement with the names, then the road */
+.street { --paint: #17102c; position: relative; overflow-x: auto; scrollbar-width: none; margin-top: .5rem; }
+.street ul { position: relative; display: flex; align-items: flex-end; width: max-content; padding: 1rem var(--gutter) 3.5rem; background: repeating-linear-gradient(90deg, #6a6190 0 1.6rem, transparent 1.6rem 3.6rem) 0 calc(100% - 1.7rem) / 100% 3px no-repeat, linear-gradient(0deg, var(--paint) 7.5rem, transparent 7.5rem); }
+.street li { flex: none; width: 11.5rem; } .street button { display: block; width: 100%; text-align: center; }
+/* the dot of the film, your business, rolls to the building in question */
+.street-dot { position: absolute; bottom: .95rem; left: calc(var(--gutter) + (var(--n) + .5) * 11.5rem); width: 1.6rem; aspect-ratio: 1; margin-left: -.8rem; border-radius: 99px; background: #ee5a2c; transition: left 1s cubic-bezier(.5, 0, .2, 1); }
+.plot { position: relative; display: block; aspect-ratio: 240 / 320; margin-inline: .25rem; } .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plot use { stroke: #17102c; stroke-width: 3; stroke-linejoin: round; } .plain { --a: transparent; --b: transparent; --c: transparent; --glass: transparent; } .plain use { stroke-opacity: .55; transition: stroke-opacity .3s; } button:hover .plain use { stroke-opacity: 1; }
+.painted { --glass: #fff6dc; clip-path: inset(101% -12% -1% -12%); transition: clip-path .5s cubic-bezier(.6, 0, .4, 1); } [aria-pressed="true"] .painted { clip-path: inset(-12% -12% -1% -12%); transition-duration: .95s; }
+.motion [aria-pressed="true"] .plot { animation: hop .8s .1s cubic-bezier(.3, 1.4, .5, 1); transform-origin: 50% 100%; } @keyframes hop { 0% { scale: 1 1; } 35% { scale: 1.05 .94; } 65% { scale: .98 1.04; } }
+.plate { display: flex; align-items: center; justify-content: center; height: 4rem; padding: .3rem .4rem 0; font-weight: 700; font-size: .95rem; line-height: 1.25; color: #cfc8e2; transition: color .3s; } [aria-pressed="true"] .plate, button:hover .plate { color: #fff; }
+.street button:focus-visible { outline-offset: -6px; }
+@media (min-width: 640px) and (max-width: 1023px) { .street li { width: 15rem; } .street-dot { left: calc(var(--gutter) + (var(--n) + .5) * 15rem); } }
+@media (min-width: 1024px) {
+  .ind { min-height: 100svh; padding-top: calc(var(--header) + 2.6vh); } .ind-say { min-height: 10.25rem; }
+  .street { margin-top: auto; overflow: visible; } .street ul { width: auto; } 
+  /* the painted building steps forward: it takes the room of 2.2 others */
+  .street li { flex: 1 1 0; width: auto; transition: flex-grow .9s cubic-bezier(.4, 0, .15, 1); } .street li:has([aria-pressed="true"]) { flex-grow: 2.2; }
+  .plot { width: min(100%, calc((100svh - 27.75rem) * .75)); margin-inline: auto; }
+  .street-dot { left: calc(var(--gutter) + (var(--n) + 1.1) / 9.2 * (100% - 2 * var(--gutter))); }
+}
+
+/* ---------- one line to write on ---------- */
+.ask { position: relative; background: #14372d; color: #f5efe3; padding-block: 4.5rem; }
+.ask-label { color: #cfe3d8; } .ask-form { margin-top: 1.1rem; }
+.ask-field { position: relative; display: grid; border-bottom: 3px solid rgb(245 239 227 / .45); transition: border-color .3s; } 
+/* the hidden copy of the words gives the field its height */
+.ask-field textarea, .ask-field i { grid-area: 1 / 1; font: 400 clamp(2rem, 5.4vw, 5rem)/1.12 var(--font-display); letter-spacing: -.024em; padding: .18em 0 .2em; overflow-wrap: anywhere; white-space: pre-wrap; } .ask-field i { visibility: hidden; min-height: 2.62em; }
+.ask-field textarea { width: 100%; resize: none; overflow: hidden; background: none; outline: none; color: #fff; caret-color: #ee5a2c; } .ask-field textarea:focus { box-shadow: 0 6px 0 #ff9a70; } .ask-field textarea::placeholder { color: #9dbcae; opacity: 1; }
+.ask-go { margin-top: 1.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; } .ask-send { background: #f5efe3; color: #14372d; } .ask-send:hover { background: #fff; box-shadow: 0 0 0 5px rgb(245 239 227 / .22); }
+.ask .link::after { background: currentColor; }
+@media (min-width: 1024px) { .ask { min-height: 78svh; display: grid; align-content: center; } .ask-field i { min-height: 1.5em; } }

@@ -9,12 +9,12 @@ export const site = {
   url: (env(process.env.NEXT_PUBLIC_SITE_URL) ?? "http://localhost:3000").replace(/\/$/, ""),
   positioning: "End-to-end digital marketing and business growth partner",
   headline: "Your Business. Our Digital Universe.",
-  supporting: "From your first impression to your next conversion, we connect every stage of your digital growth.",
+  supporting: "We are an end-to-end digital marketing agency. Brand, website, search, social, ads and automation, all from one team.",
   story: "From Business to Brand. From Visibility to Revenue.",
   email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
   phone: env(process.env.NEXT_PUBLIC_CONTACT_PHONE),
-  /** digits only, with country code */
-  whatsapp: env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER)?.replace(/\D/g, ""),
+  /** digits only, with country code. The agency's public number; the environment variable replaces it. */
+  whatsapp: (env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) ?? "917569974775").replace(/\D/g, ""),
   bookingUrl: env(process.env.NEXT_PUBLIC_BOOKING_URL),
   address: env(process.env.NEXT_PUBLIC_CONTACT_ADDRESS),
   gaId: env(process.env.NEXT_PUBLIC_GA_ID),

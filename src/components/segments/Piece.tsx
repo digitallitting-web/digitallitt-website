@@ -24,7 +24,8 @@ export function Piece({ id }: { id: SceneId }) {
   const ref = useRef<HTMLDivElement>(null), [near, setNear] = useState(false);
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "70% 0px" });
-    io.observe(ref.current!);
+    // slides of a story get ready together, because the ones at the side are never close to the window
+    io.observe(ref.current!.closest(".story") ?? ref.current!);
     return () => io.disconnect();
   }, []);
   const P = pieces[id];

@@ -23,23 +23,3 @@ export function ProjectTile({ p, h: H = "h3", sizes, priority, small, i = 0, cla
   );
 }
 export const DemonstrationNote = ({ className = "" }: { className?: string }) => <p className={`lede max-w-[46ch] ${className}`}>Demonstration projects for an invented shop, made to show how we work. Client projects appear here once each client approves them.</p>;
-
-export function SelectedWork() {
-  const [first, ...rest] = projects;
-  return (
-    <Act id="work" labelledby="work-title" name="Our work" enter="sheet" className="screen bg-obsidian">
-      <div className="wrap">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-12 gap-y-2 lg:mb-7">
-          <h2 id="work-title" className="t-1"><Words>Selected Work</Words></h2>
-          <p className="lede max-w-[52ch] md:text-right">{projects.every((p) => p.demonstration) && "Demonstrations for an invented shop, not client results. "}<Link href="/work" className="link whitespace-nowrap !text-soft">See all work</Link></p>
-        </div>
-        <div className="grid gap-x-7 gap-y-6 lg:grid-cols-[1.62fr_1fr]">
-          <ProjectTile p={first} sizes="(min-width: 1024px) 52vw, 88vw" className="aspect-[3/2] lg:aspect-auto lg:h-full lg:min-h-0" />
-          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-7 lg:grid-cols-1 lg:gap-y-6">
-            {rest.slice(0, 2).map((p, i) => <ProjectTile key={p.slug} p={p} i={i + 1} small sizes="(min-width: 1024px) 32vw, 44vw" className="aspect-[16/10] lg:aspect-auto lg:h-[min(20svh,14rem)]" />)}
-          </div>
-        </div>
-      </div>
-    </Act>
-  );
-}

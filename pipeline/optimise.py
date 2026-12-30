@@ -26,8 +26,6 @@ for s in SCENES:
         save(Image.open(off), f'scenes/{s}-off.webp', 74, 760)
     elif on:  # until the unlit exposure is rendered
         save(Image.open(on).convert('RGB').point(lambda v: v * .16), f'scenes/{s}-off.webp', 70, 760)
-if find('hero'):
-    save(Image.open(find('hero')), 'scenes/hero.webp', 86, 1920)
 if find('site-strip'):
     save(Image.open(find('site-strip')), 'scenes/site-strip.webp', 78, 700)
 # product photographs used inside the example interfaces and projects
@@ -37,9 +35,3 @@ for n in ('cups', 'pack', 'shelf'):
         im = Image.open(f)
         save(im, f'photos/p-{n}.webp', 84, 1000)
         save(im, f'photos/p-{n}-sm.webp', 78, 420)
-if find('branding-on'):
-    im = Image.open(find('branding-on'))
-    w = im.width
-    box = im.crop((round(w * .26), round(w * .38), round(w * .72), round(w * .84)))
-    save(box, 'photos/p-box.webp', 82, 700)
-    save(box, 'photos/p-box-sm.webp', 78, 420)

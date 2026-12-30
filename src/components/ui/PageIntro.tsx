@@ -37,7 +37,7 @@ export function PageIntro({ title, text, trail, children }: { title: string; tex
 
 export function ClosingCta({ title = "Tell us where you want to be.", place }: { title?: string; place: string }) {
   return (
-    <section className="border-t border-soft/10 bg-char py-12 lg:py-16">
+    <section className="scroll-mt-[var(--header)] border-t border-soft/10 bg-char py-12 lg:py-16">
       <div className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
         <h2 className="t-1 max-w-[20ch]">{title}</h2>
         <div className="flex flex-wrap gap-3">

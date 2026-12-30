@@ -1,5 +1,7 @@
 import { generalFaqs } from "@/content/faqs";
+import { industries } from "@/content/home";
 import { groups, services } from "@/content/services";
+import { team } from "@/content/team";
 
 /**
  * Answers from the website's own content, without any AI service. Used until an API key is configured and whenever
@@ -33,6 +35,8 @@ const entries: Entry[] = [
   ...generalFaqs.map((f) => ({ keys: f.q, text: f.a, boost: 1.1 })),
   { keys: "price prices pricing cost costs how much charge fee fees quote package packages expensive cheap", text: `${generalFaqs[2].a}\n\nTell us what you need on [the contact page](/contact) and we reply with questions or a time to talk.`, boost: 1.25 },
   { keys: "contact talk person human call phone email speak team someone meeting book consultation reach", text: "You can send the details through [the contact page](/contact), and a person will reply. If you prefer WhatsApp, use the WhatsApp tab above.", boost: 1.25 },
+  { keys: "who founder founders owner started team experience experienced people behind agency company digitallitt vinay joshi years", text: `Digitallitt was started by three people:\n${team.map((p) => `- ${[p.name, p.role].filter(Boolean).join(", ")}: ${p.years} years of experience`).join("\n")}\n\nMore on [the About page](/about).`, boost: 1.3 },
+  { keys: "industry industries sector trade kind business work serve restaurant clinic hotel salon school real estate startup", text: `We work for many trades, among them: ${industries.map((i) => i.name.toLowerCase()).join(", ")}. Yours is not in the list? [Tell us about it](/contact).`, boost: 1.15 },
   { keys: "all services list offer what do you do help provide", text: `We work in four stages:\n${groups.map((g) => `- ${g.name}: ${services.filter((s) => s.group === g.name).map((s) => s.short).join(", ")}`).join("\n")}\n\nSee them all on [the services page](/services).`, boost: 1.2 },
   { keys: "clients portfolio case study studies examples results past work testimonials", text: "The projects on [Our Work](/work) are demonstration projects for invented businesses. They show how we work and are labelled as examples, not client results.", boost: 1.2 },
   { keys: "are you a robot bot ai real human chatgpt", text: "I'm an automated assistant. I answer from the content of this website. For anything else, a person will reply through [the contact page](/contact)." },

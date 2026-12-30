@@ -71,12 +71,13 @@ export function Header() {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setMega(open), open ? 90 : 220);
   };
+  const over = path.startsWith("/services/");
   const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
   return (
     <header ref={root} className="fixed inset-x-0 top-0 z-50">
-      <div aria-hidden className={`pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-obsidian/80 to-transparent transition-opacity duration-300 ${solid || mega || menu ? "opacity-0" : "opacity-100"}`} />
-      <div className={`relative transition-colors duration-300 ${mega || menu ? "bg-obsidian" : solid ? "bg-obsidian/92 backdrop-blur-md" : ""}`}>
+      <div aria-hidden className={`pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-obsidian/80 to-transparent transition-opacity duration-300 ${solid || over || mega || menu || path === "/" ? "opacity-0" : "opacity-100"}`} />
+      <div className={`relative transition-colors duration-300 ${mega || menu ? "bg-obsidian" : solid || over ? "bg-obsidian/92 backdrop-blur-md" : ""}`}>
         <div className="wrap flex h-[var(--header)] items-center justify-between gap-6">
           <Link href="/" className="-my-2 py-2" aria-label="Digitallitt, home">
             <Wordmark className="h-[1.45rem] w-auto min-[380px]:h-[1.65rem]" />

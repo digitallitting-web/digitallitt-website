@@ -5,8 +5,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { Lights } from "@/components/scene/Lights";
 import { Scene } from "@/components/scene/Scene";
 import { ContactSection } from "@/components/sections/ContactSection";
-import { DemoStage } from "@/components/sections/DemoStage";
 import { FaqSection } from "@/components/sections/Faq";
+import { SegmentHero } from "@/components/segments/Segment";
 import { Trail } from "@/components/ui/PageIntro";
 import { insights } from "@/content/insights";
 import { serviceBySlug, services } from "@/content/services";
@@ -16,8 +16,6 @@ import { pageMeta } from "@/lib/seo";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => services.map((s) => ({ slug: s.slug }));
-/** "Lead generation" becomes "lead generation" inside a sentence; SEO and CRM stay as they are */
-const inText = (t: string) => t.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase());
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props) {
@@ -25,34 +23,18 @@ export async function generateMetadata({ params }: Props) {
   return s ? pageMeta({ title: s.metaTitle, description: s.metaDescription, path: `/services/${s.slug}` }) : {};
 }
 
-/** Every service page has the same order, so visitors can compare: what it is, what is included, an example, the steps, questions. */
+/** Every service page has the same order, so visitors can compare: its moving picture, what it is, what is included, the steps, questions. */
 export default async function ServicePage({ params }: Props) {
   const s = serviceBySlug((await params).slug);
   if (!s) notFound();
   const url = `${site.url}/services/${s.slug}`;
   const work = projects.find((p) => p.services.includes(s.slug)), reading = insights.find((i) => i.service === s.slug);
-  const parts = [["overview", "Overview"], ["included", "What's included"], ["example", "Example"], ["process", "How we work"], ["faq", "FAQ"]];
+  const parts = [["overview", "Overview"], ["included", "What's included"], ["process", "How we work"], ["faq", "FAQ"]];
   const facts = [["Best for", s.fit], ["Starts with", s.starts], ["You keep", s.keep]];
   return (
     <>
-      <header className="wrap grid items-center gap-x-14 gap-y-8 pb-10 pt-[calc(var(--header)+1rem)] lg:min-h-[min(calc(100svh-3.5rem),52rem)] lg:grid-cols-[1.12fr_1fr] lg:pb-8">
-        <div>
-          <Trail items={[["Home", "/"], ["Services", "/services"], [s.short, `/services/${s.slug}`]]} />
-          <h1 className="t-hero mt-2.5 !text-[clamp(2.1rem,min(3.9vw,7.4svh),3.9rem)]">{s.name}</h1>
-          <p className="t-2 mt-3 font-display text-violet-lit">{s.headline}</p>
-          <p className="lede mt-4 max-w-[54ch]">{s.promise}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a href="#contact" className="btn btn-primary">Talk to us about {inText(s.short)}</a>
-            <AskButton className="btn btn-ghost" place={`service:${s.slug}`}>Ask a question</AskButton>
-          </div>
-          <dl className="mt-8 grid gap-x-8 gap-y-3 border-t border-soft/15 pt-5 sm:grid-cols-3">
-            {facts.map(([t, d]) => <div key={t} className="grid grid-cols-[6.5rem_1fr] sm:block"><dt className="text-[.88rem] text-mute">{t}</dt><dd className="text-[.96rem] font-semibold leading-snug sm:mt-1">{d}</dd></div>)}
-          </dl>
-        </div>
-        <Lights className="row-start-1 lg:col-start-2">
-          <Scene id={s.scene} pair priority sizes="(min-width: 1024px) 42vw, 88vw" className="ml-auto !aspect-[5/4] rounded-3xl max-lg:mt-2 lg:!aspect-square lg:max-w-[min(100%,72svh)]" />
-        </Lights>
-      </header>
+      <SegmentHero id={s.scene} trail={<Trail items={[["Home", "/"], ["Services", "/services"], [s.short, `/services/${s.slug}`]]} />}
+        actions={<><a href="#contact" className="btn btn-main">Talk to us about it</a><AskButton className="link" place={`service:${s.slug}`}>Ask a question</AskButton></>} />
 
       <nav aria-label="On this page" className="sticky top-[calc(var(--header)-1px)] z-30 border-y border-soft/12 bg-obsidian/95 backdrop-blur-md">
         <ul className="wrap flex gap-x-7 overflow-x-auto text-[.93rem] font-semibold [scrollbar-width:none]">{parts.map(([id, t]) => <li key={id} className="shrink-0"><a href={`#${id}`} className="block py-3 text-mute transition-colors hover:text-white">{t}</a></li>)}</ul>
@@ -64,11 +46,15 @@ export default async function ServicePage({ params }: Props) {
             <h2 id="overview-t" className="t-1">{s.what.q}</h2>
             <p className="mt-5 max-w-[62ch] text-[1.08rem] leading-relaxed">{s.what.a}</p>
             <p className="lede mt-4 max-w-[62ch]">{s.intro}</p>
+            {(work || reading) && <p className="mt-5 flex flex-wrap gap-x-8 gap-y-2">{work && <Link className="link" href={`/work/${work.slug}`}>Example project: {work.title}</Link>}{reading && <Link className="link" href={`/insights/${reading.slug}`}>Read: {reading.title}</Link>}</p>}
           </div>
           <div className="lg:pt-2">
             <h3 className="t-2">When you need it</h3>
             <ul className="mt-4 border-t border-soft/15">{s.signs.map((x) => <li key={x} className="border-b border-soft/15 py-3.5">{x}</li>)}</ul>
           </div>
+          <dl className="grid gap-x-10 gap-y-4 rounded-3xl bg-char-2 p-6 sm:grid-cols-3 lg:col-span-2 lg:p-8">
+            {facts.map(([t, d]) => <div key={t}><dt className="text-[.92rem] text-mute">{t}</dt><dd className="mt-1 text-[1.05rem] font-semibold leading-snug">{d}</dd></div>)}
+          </dl>
         </div>
       </section>
 
@@ -84,18 +70,6 @@ export default async function ServicePage({ params }: Props) {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section id="example" aria-labelledby="example-t" className="scroll-mt-12 py-12 lg:py-16">
-        <div className="wrap grid items-center gap-x-16 gap-y-9 lg:grid-cols-[1fr_1.45fr]">
-          <div>
-            <h2 id="example-t" className="t-1 max-w-[16ch]">{s.demo.title}</h2>
-            <p className="lede mt-4 max-w-[46ch]">{s.demo.text}</p>
-            <p className="mt-5 max-w-[46ch] text-[.92rem] text-mute">An illustration with an invented shop and example figures. No partnership with any platform shown is implied.</p>
-            {(work || reading) && <p className="mt-6 flex flex-col items-start gap-2">{work && <Link className="link" href={`/work/${work.slug}`}>Example project: {work.title}</Link>}{reading && <Link className="link" href={`/insights/${reading.slug}`}>Read: {reading.title}</Link>}</p>}
-          </div>
-          <DemoStage id={s.scene} />
         </div>
       </section>
 

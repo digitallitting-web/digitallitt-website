@@ -1,6 +1,6 @@
 # Digitallitt website
 
-The Digitallitt agency site: a homepage where every service has its own animated screen, thirteen structured service pages, an assistant that answers questions, and a WhatsApp hand-off. Built with Next.js (App Router), React, TypeScript, Tailwind CSS and GSAP.
+The Digitallitt agency site: a short homepage that opens with an animated banner, a services page where every service has its own animation, thirteen structured service pages, an assistant that answers questions, and a WhatsApp hand-off. Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 
 ## Run it
 
@@ -22,7 +22,7 @@ The site opens at http://localhost:3000. For a production check, run `npm run bu
 
 1. Fill in `.env.local` (or your host's environment settings). Every value is described in `.env.example`.
    - `NEXT_PUBLIC_SITE_URL` is needed for canonical links, the sitemap and social cards.
-   - Contact details, WhatsApp and booking buttons stay hidden until their value is set. Nothing is invented.
+   - The WhatsApp number is set in `src/config/site.ts`. Email, phone, address and booking stay hidden until their value is set.
    - Set `ENQUIRY_WEBHOOK_URL`, or the three Resend values, or both. Without one, the form tells visitors that their enquiry was **not** sent.
 2. Replace the temporary assets listed in `ASSETS.md`, starting with the wordmark.
 3. Replace the demonstration projects in `src/content/work.ts`.
@@ -41,16 +41,19 @@ Any host that runs Next.js with Node works. The form, the assistant and the What
 | --- | --- |
 | `src/config/site.ts` | Agency details, and the demonstration business used in every example |
 | `src/content/menu.ts` | The thirteen services in their four groups. Menus, the homepage and the footer read it |
+| `src/content/home.ts` | The four sentences about the services, the industries, and the example lines above the WhatsApp button |
+| `src/content/team.ts` | The people on the About page |
 | `src/content/services.ts`, `service-details.ts`, `service-items.ts` | Everything on a service page, including its search title and description |
-| `src/content/faqs.ts` | General questions, shown on the homepage and used by the assistant |
-| `src/content/segments.ts` | Headline and text of each service screen on the homepage, and the wishes in the service finder |
+| `src/content/faqs.ts` | General questions, shown on the contact page and used by the assistant |
+| `src/content/segments.ts` | Headline and text of each service screen, and the wishes in the service finder |
 | `src/content/scenes.ts` | Image descriptions |
 | `src/content/work.ts`, `insights.ts` | Portfolio and articles |
-| `src/components/segments` | The thirteen service screens. One file in `pieces` for each animation |
-| `src/components/plan` | The service finder ("What would you like to happen?") and the photo panels on the services page |
-| `src/components/motion` | The switch for all motion, the shared animation clock, and the section guide at the left edge |
+| `src/components/banner` | The banner film. `film.ts` is the timeline and the colours, `Scenery.tsx` the drawings |
+| `src/components/home`, `about` | The sections of the homepage and the team |
+| `src/components/segments` | The thirteen service screens, and the sideways stories that hold them. One file in `pieces` for each animation |
+| `src/components/plan` | The service finder ("What would you like to happen?") |
+| `src/components/motion` | The switch for all motion, and the shared animation clock |
 | `src/components/scene` | The photographs, the lamp that switches on, and the moving details on top |
-| `src/components/interfaces` | Example search results, phones, dashboards and CRM, written in HTML and CSS |
 | `src/components/assistant` | The assistant and the WhatsApp quick chat |
 | `src/lib/assistant` | What the assistant knows and how it answers |
 | `pipeline` | Scripts that made the photographs |
@@ -74,7 +77,7 @@ Set both values and restart to switch AI answers on. If the AI service is slow, 
 
 ## WhatsApp
 
-**Quick chat.** Set `NEXT_PUBLIC_WHATSAPP_NUMBER`. The green button asks three short questions, writes the first message and opens WhatsApp with it. The visitor sees the text and presses send.
+**Quick chat.** The number is in `src/config/site.ts`; `NEXT_PUBLIC_WHATSAPP_NUMBER` replaces it. The green button asks three short questions, writes the first message and opens WhatsApp with it. The visitor sees the text and presses send.
 
 **Automatic replies (optional).** With a WhatsApp Business account on Meta's Cloud API, the same assistant can reply inside WhatsApp:
 
@@ -85,13 +88,14 @@ It only answers people who write first. `HUMAN` pauses it for that person, `STOP
 
 ## How the pages work
 
-- Each homepage section is sized to one screen on a laptop, and each service screen to about one screen on a phone. Type and spacing scale with the window, and `.wrap` keeps the same margin on both sides at every width.
-- Every service screen on the homepage plays its own animation when it arrives and stops when it leaves the window. Many react to the visitor: the lamp in Strategy, the four brands in Branding, the browser window in Website, the clock in Performance, the funnel in Conversion and the months in Analytics. The code for a screen is loaded shortly before it is needed.
+- The homepage has five parts: the banner, who we are, the services in four sentences, the industries, and one line that opens WhatsApp with the visitor's own words. Details live on the other pages.
+- The banner is a film of seven scenes drawn live in the page, not a video file. One dot, the visitor's business, travels through all of them, and at the end of each scene it grows into the background of the next. Each scene can be opened from the list under the headline.
+- The services page shows the four groups as stories. Each fills one screen on a laptop, moves sideways by swipe, by its names or by itself, and stops moving by itself as soon as somebody touches it. The same animation opens the service's own page.
+- Every service screen plays its animation when it arrives and stops when it leaves the window. Many react to the visitor: the lamp in Strategy, the four brands in Branding, the browser window in Website, the clock in Performance, the funnel in Conversion and the months in Analytics. The code for a screen is loaded shortly before it is needed.
 - The service finder lights the services that fit a wish, in working order. "Talk about this plan" ticks them in the enquiry form. A link such as `/contact?services=local-seo,website-design-development` does the same from anywhere, for example from an advert.
-- All motion hangs on one class, `motion`, on the page. It is left off for visitors who ask their device for less motion, and they or anyone else can switch it with the button in the guide or the footer. Without it every screen shows its finished picture.
-- Every service also has a photograph taken twice, with the lamp off and on. The lit one fades in when the picture is reached, and small HTML details move on top of it. With reduced motion everything is shown finished and still.
-- The page scrolls natively. On large screens the homepage settles gently on a section, and nothing blocks or replaces the scroll.
-- There is no WebGL. The rotating model on the homepage is a short film, loaded after the page and skipped for reduced motion and data saver.
+- The enquiry form is written as a letter with gaps. Every gap is an ordinary field with its own label, so autofill and screen readers work as usual.
+- All motion hangs on one class, `motion`, on the page. It is left off for visitors who ask their device for less motion, and they or anyone else can switch it with the button in the banner or the footer. Without it every screen shows its finished picture.
+- The page scrolls natively. On large screens it settles gently on a section, and nothing blocks or replaces the scroll. There is no WebGL and no video.
 
 ## Adding a case study
 
@@ -117,7 +121,7 @@ Each page has its own title, description, canonical link and social card. Servic
 You only need this to change the pictures. It uses Blender 5 as a Python module (`bpy`), Pillow and Playwright.
 
 1. `textures.py` makes the surfaces, `prints.js` the posters, phone screens and papers seen in the photographs.
-2. `stills.py <work_dir> <scene>` takes a photograph. `film` takes the frames of the homepage film.
+2. `stills.py <work_dir> <scene>` takes a photograph.
 3. `optimise.py <renders_dir>` writes the files in `public`.
 
 Each script states its arguments at the top.

@@ -23,12 +23,13 @@ export function useFrame(ref: RefObject<Element | null>, fn: (t: number, dt: num
   useEffect(() => {
     if (!on) {
       // drawn again whenever the size changes, because that empties a canvas
-      const ro = new ResizeObserver(() => latest.current(still, 0));
+      const ro = new ResizeObserver(() => { if (ref.current) latest.current(still, 0); });
       ro.observe(ref.current!);
       return () => ro.disconnect();
     }
     let raf = 0, last = 0, t = 0;
     const run = (now: number) => {
+      if (!ref.current) return; // the page was left and is not tidied up yet
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now; t += dt;
       latest.current(t, dt);

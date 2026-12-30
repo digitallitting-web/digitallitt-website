@@ -34,6 +34,7 @@ export default function Rebrand() {
     sec.style.setProperty("--ink", s.ink);
     sec.style.setProperty("--ink-2", s.ink);
     sec.style.setProperty("--accent", s.ink);
+    sec.style.setProperty("--on-ink", s.ground);
   }, [s]);
   useEffect(() => {
     if (mine || !on) return;
