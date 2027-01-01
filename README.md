@@ -27,7 +27,7 @@ The site opens at http://localhost:3000. For a production check, run `npm run bu
 2. Replace the temporary assets listed in `ASSETS.md`, starting with the wordmark.
 3. Replace the demonstration projects in `src/content/work.ts`.
 4. Have the privacy notice (`src/app/privacy/page.tsx`) checked for the countries you work in. It already covers the assistant and WhatsApp.
-5. Check the budget ranges in `src/lib/enquiry-options.ts`. They are in US dollars.
+5. Check the budget ranges in `src/lib/enquiry-options.ts`. They are in rupees.
 
 Values that start with `NEXT_PUBLIC_` are visible to everyone. Keys, tokens and webhook addresses are read only on the server.
 
@@ -126,7 +126,7 @@ You only need this to change the pictures. It uses Blender 5 as a Python module 
 
 1. `textures.py` makes the surfaces, `prints.js` the posters, phone screens and papers seen in the photographs.
 2. `stills.py <work_dir> <scene>` takes a photograph.
-3. `models.py <work_dir> <scene>` builds and photographs the shop in its four hours, the city, the pencils, the magnifying glass, the keys, the scales and the shop in a speech bubble.
+3. `models.py <work_dir> <scene>` builds and photographs the shop in its four hours, the city, the pencils, the magnifying glass, the keys, the scales, the shop in a speech bubble, the piles of coins (with and without the coins, and from the side) and the row of chairs.
 4. `optimise.py <renders_dir>` writes the files in `public`.
 
 Each script states its arguments at the top.

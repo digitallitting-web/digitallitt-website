@@ -3,6 +3,7 @@ import { Plan } from "@/components/plan/Plan";
 import { Segment } from "@/components/segments/Segment";
 import { Story } from "@/components/segments/Story";
 import { FirstMonths } from "@/components/sections/FirstMonths";
+import { Piles } from "@/components/sections/Piles";
 import { ClosingCta, Trail } from "@/components/ui/PageIntro";
 import { site } from "@/config/site";
 import { byGroup, groups, services } from "@/content/services";
@@ -12,7 +13,7 @@ import "@/components/plan/plan.css";
 export const metadata = pageMeta({ title: "Digital Marketing Services in Hyderabad", description: "All thirteen Digitallitt services: strategy, branding, website design, content, SEO, local SEO, social media, paid ads, lead generation, CRM and analytics.", path: "/services" });
 const anchor = (g: string) => g.toLowerCase().replace(/\W+/g, "-");
 
-/** First the question what a visitor wants, then the four groups, one screen each, with the services side by side, and how the work begins. */
+/** First the question what a visitor wants, then the four groups, one screen each, with the services side by side, how the work begins and what it is paid for. */
 export default function Services() {
   return (
     <div data-screens="">
@@ -23,6 +24,7 @@ export default function Services() {
         </Story>
       ))}
       <FirstMonths />
+      <Piles />
       <ClosingCta title="Not sure where to start? Ask us." place="services" />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ItemList", name: "Digital marketing services", itemListElement: services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: `${site.url}/services/${s.slug}` })) }} />
     </div>

@@ -1,0 +1,22 @@
+.piles { position: relative; overflow: clip; background: #b3afc0; color: #17102c; padding-block: 3rem; }
+.piles-top { padding-inline: var(--gutter); max-width: 44rem; } .piles-top > p { margin-top: .8rem; line-height: 1.5; font-weight: 500; color: #2b2340; } .piles-top .link { white-space: nowrap; color: #17102c; }
+.piles ol { margin-top: 1.6rem; padding-inline: var(--gutter); display: grid; gap: .9rem; }
+.piles li { position: relative; display: grid; grid-template-columns: 8.6rem minmax(0, 1fr); align-items: center; gap: 1.1rem; }
+/* each strip shows its quarter of the same photograph */
+.pile-pic { position: relative; overflow: hidden; aspect-ratio: 1 / 1.05; border-radius: .9rem; } .pile-pic > div { position: absolute; left: calc(var(--i) * -100%); top: -30%; width: 400%; aspect-ratio: 16 / 9; }
+.pile-say > p { margin-top: .25rem; font-size: .98rem; line-height: 1.42; } .pile-to { font-weight: 700; }
+/* the coins are laid one by one; then the whole photograph, with its long shadows, fades in over them */
+.motion .pile-coins { clip-path: inset(var(--foot) 0 0); mask: linear-gradient(90deg, #0000 calc(var(--i) * 25% + 5.7%), #000 calc(var(--i) * 25% + 6.5%) calc(var(--i) * 25% + 18%), #0000 calc(var(--i) * 25% + 18.9%)); }
+.motion .piles[data-seen] .pile-coins { clip-path: inset(var(--top) 0 0); transition: clip-path calc(var(--coins) * 75ms) steps(var(--coins)) calc(var(--i) * .42s + .25s); }
+.motion .pile-whole { opacity: 0; } .motion .piles[data-seen] .pile-whole { opacity: 1; transition: opacity .8s 1.5s; }
+.motion .pile-to { opacity: 0; } .motion .piles[data-seen] .pile-to { opacity: 1; transition: opacity .5s calc(var(--i) * .42s + .9s); }
+@media (min-width: 700px) and (max-width: 1199px) { .piles ol { grid-template-columns: 1fr 1fr; gap: 1.6rem; } }
+@media (min-width: 1200px) {
+  .piles { display: grid; align-items: end; min-height: 100svh; padding: 0; }
+  .piles-top { position: absolute; z-index: 1; left: 47%; right: max(var(--gutter), (100vw - 94rem) / 2 + var(--gutter)); top: calc(var(--header) + min(3.2vw, 4.5svh)); max-width: 42rem; padding: 0; }
+  .piles ol { margin: max(-3vw, min(0px, 100svh - 56.25vw)) 0 0; padding: 0; gap: 0; grid-template-columns: repeat(4, 1fr); min-height: 56.25vw; }
+  .piles li { display: block; padding: 35.6vw .8rem 1.6rem 6.5vw; color: #fff; }
+  .pile-pic { position: absolute; inset: 0 -1px 0 0; aspect-ratio: auto; border-radius: 0; } .pile-pic > div { top: 0; mask: linear-gradient(transparent, #000 15%); } .pile-pic::after { content: ""; position: absolute; inset: 0 1px 0 0; background: linear-gradient(transparent 55%, rgb(26 18 104 / .42) 72%); }
+  .piles li:nth-child(4) .pile-pic { right: 0; } .piles li:nth-child(4) .pile-pic::after { right: 0; } .pile-say { position: relative; max-width: 18rem; } .pile-say h3 { font-size: clamp(1.4rem, 1.75vw, 2rem); } .pile-say > p { font-size: clamp(1rem, 1.15vw, 1.2rem); } .piles-top > p { font-size: clamp(1rem, 1.15vw, 1.16rem); } .piles ol { background: linear-gradient(transparent 60%, #43409a 60%); }
+}
+@media (min-width: 1024px) and (max-width: 1199px) { .piles { min-height: 100svh; display: grid; align-content: center; padding-block: calc(var(--header) + 1rem) 2rem; } .piles li { grid-template-columns: 11rem minmax(0, 1fr); } }

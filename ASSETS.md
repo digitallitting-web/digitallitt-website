@@ -24,6 +24,7 @@ All photographs are computer generated: objects modelled for this project, lit a
 | `public/photos/shop-build, -find, -win, -grow.webp` | One model shop from morning to night | 1920 x 1080 |
 | `public/photos/hyderabad.webp` | A model of Hyderabad: Golconda Fort, Charminar, the metro, the cable bridge and HITEC City. Simplified, not to scale | 2400 x 1350 |
 | `public/photos/pencils, lens, answer, scales, keys, keys-wide.webp` | Single objects for the homepage, Our Work and the articles | 900 to 1860 wide |
+| `public/photos/rupee, table, piles, chairs.webp` | Piles of coins for the services page (with and without the coins) and for an article, and a row of chairs for another | 1860 to 1920 wide |
 | `public/og.jpg` | Social card | 1200 x 630 |
 | `public/photos/p-*.webp` | Products of the invented shop, used in examples and demonstration projects | up to 1600 wide, `-sm` for small uses |
 

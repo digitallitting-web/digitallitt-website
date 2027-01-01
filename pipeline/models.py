@@ -1,6 +1,6 @@
 """Path-traced photographs of scale models: the little shop at four times of day, a model of Hyderabad, thirteen used
 pencils and three covers for articles. Same studio, same materials and same lamp as stills.py.
-usage: python models.py <work_dir> <shop-build|shop-find|shop-win|shop-grow|city|pencils|keys|scales|answer> [--w 1920] [--h 1080] [--spp 64] [--out dir]
+usage: python models.py <work_dir> <shop-build|shop-find|shop-win|shop-grow|city|pencils|keys|scales|answer|rupee|table|piles|chairs> [--w 1920] [--h 1080] [--spp 64] [--out dir]
 <work_dir> is the folder stills.py uses."""
 import bpy, bmesh, json, sys, os, math, random, argparse
 ap = argparse.ArgumentParser()
@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mathutils import Vector, Matrix
 import kit, props, stills as st
 from kit import Mesh, mat, leaves, spline, POTS_HI, MATS
-from stills import real, glass, light, put, picture, node
+from stills import real, glass, light, put, picture, node, phone
 
 pi = math.pi
 
@@ -902,8 +902,80 @@ def answer():
     return dict(cam=((1.55, 3.6, 15.5), (1.55, 1.95, 0), 24.6), focus=(1.55, 1.3, 0), f=.5, expo=.8)
 
 
+def coin(M, x, y, z, seed, r=.5, t=.085):
+    """one brass coin with a raised rim"""
+    a = seed * 2.4
+    M.lathe('coin' if seed % 3 else 'coin_b', [(0, t * .18), (r * .84, t * .18), (r * .87, .004), (r * .955, 0), (r, t * .16), (r, t * .84), (r * .955, t), (r * .87, t - .004), (r * .84, t * .82), (0, t * .82)], (x + .022 * math.cos(a), y, z + .022 * math.sin(a)), 72)
+
+
+PILES = ((-3.6, 11), (-1.2, 14), (1.2, 8), (3.6, 5))
+
+
+def rupee(coins=True, side=False):
+    """where the money goes: a pile for the work, for the ads, for making things and for tools"""
+    small((.72, .66, .86), (.66, .59, .82))
+    real('table', (.075, .035, .40), .72, bump=.08, scale=9, vary=.06, spread=.05); real('coin', (.86, .58, .22), .27, 1, bump=.05, scale=16, vary=.10, spread=.05); real('coin_b', (.80, .50, .18), .34, 1, bump=.06, scale=16, vary=.12, spread=.06)
+    kit.FONTS['rupee'] = bpy.data.fonts.load(A.work + '/fonts/rupee.ttf')
+    M = Mesh('table'); M.box('table', -14, 14, -.3, 0, -3, 12); M.build()
+    if coins:
+        M = Mesh('coins'); t = .089
+        for k, (x, n) in enumerate(PILES):
+            for i in range(n):
+                coin(M, x, i * t, 0, i * 7 + k * 31)
+            T = Mesh('r'); T.text('coin_b', '\u20b9', 0, -.27, 0, .74, .014, font='rupee', res=8)
+            o = T.build(); o.matrix_world = st.C @ (Matrix.Translation((x, n * t - .012, .0)) @ Matrix.Rotation(-.18 + k * .13, 4, 'Y') @ Matrix.Rotation(-pi / 2, 4, 'X')) @ st.C.inverted()
+        M.build()
+    P = Mesh('pencil'); pencil(P, 0, .85, 1.7, 'persimmon', 3, r=.10, roll=.3)                # our work
+    put(P.build(), -3.44, 0, 1.30, ry=-1.18)
+    st.place(phone('reel'), x=-1.12, y=.05 if side else .145, z=1.42, rx=-pi / 2 if side else -1.33, ry=.16, s=.92)   # ads
+    c = props.studio()[0]                                                                      # making things
+    keep = [i for i, f in enumerate(c.f) if min(c.v[k].y for k in f) > -.45]
+    c.f, c.m, c.s, c.uv = [c.f[i] for i in keep], [c.m[i] for i in keep], [c.s[i] for i in keep], {}
+    put(c.build(), 1.22, .31, 1.28, ry=-.30, s=.72)
+    K = Mesh('key'); key(K, 'steel', 3.05, 1.36, .20, .72, (1, .6, .85), .06, 0); K.build()    # tools
+    st.world((.86, .84, 1), .42)
+    light((-6, 6.5, 6), (0, .6, 0), 950, .9, (1, .92, .80)); light((6.5, 4, 4), (0, .6, 0), 170, 3, (.72, .68, 1)); light((0, 5, -2.6), (0, .6, 0), 110, 4, (1, .96, .9))
+    if side:
+        return dict(cam=((-9.6, 2.5, 5.2), (-1.7, .42, .25), 15.5), focus=(-3.1, .6, .4), f=.5, expo=.0)
+    return dict(cam=((0, 7.0, 20), (0, -.12, .5), 14.5), focus=(0, .8, .3), f=.25, expo=.0)
+
+
+def chair(M, m, x, z, ry, seed=0):
+    """a plain wooden chair"""
+    R_ = Matrix.Translation((x, 0, z)) @ Matrix.Rotation(ry, 4, 'Y')
+    K = Mesh('k'); H, w, d, b = 1.02, .46, .44, 2.18
+    K.cbox(m, 0, H, .02, w * 2 + .10, .075, d * 2 + .12, .035, seg=3)
+    for sx in (-1, 1):
+        K.tube(m, [(sx * (w - .02), H - .03, d - .04), (sx * (w + .05), 0, d + .05)], .042, 20)
+        K.tube(m, spline([(sx * (w + .04), 0, -d - .14), (sx * (w - .01), H * .55, -d - .02), (sx * (w - .02), H, -d + .02), (sx * (w - .03), 1.6, -d - .05), (sx * (w - .04), b, -d - .22)], 10), .043, 20)
+        K.tube(m, [(sx * (w + .025), .42, d + .025), (sx * (w + .02), .42, -d - .08)], .027, 16)
+    K.tube(m, [(-w - .02, .56, d + .01), (w + .02, .56, d + .01)], .027, 16); K.tube(m, [(-w - .02, .34, -d - .09), (w + .02, .34, -d - .09)], .027, 16)
+    for y, h in ((1.44, .11), (1.70, .11), (2.02, .21)):                                      # the back, slightly hollow
+        zz = -d - .035 - .17 * max(0, (y - 1.5) / .68)
+        pts = [(-w + .03 + (2 * w - .06) * i / 12, 0, zz - .07 * (1 - ((i - 6) / 6) ** 2)) for i in range(13)]
+        for (x0, _, z0), (x1, _, z1) in zip(pts, pts[1:]):
+            K.face(m, [(x0, y - h / 2, z0 + .018), (x1, y - h / 2, z1 + .018), (x1, y + h / 2, z1 + .012), (x0, y + h / 2, z0 + .012)], True)
+            K.face(m, [(x1, y - h / 2, z1 - .018), (x0, y - h / 2, z0 - .018), (x0, y + h / 2, z0 - .024), (x1, y + h / 2, z1 - .024)], True)
+            K.face(m, [(x0, y + h / 2, z0 + .012), (x1, y + h / 2, z1 + .012), (x1, y + h / 2, z1 - .024), (x0, y + h / 2, z0 - .024)]); K.face(m, [(x1, y - h / 2, z1 + .018), (x0, y - h / 2, z0 + .018), (x0, y - h / 2, z0 - .018), (x1, y - h / 2, z1 - .018)])
+    i = len(M.v)
+    M.v += [R_ @ v for v in K.v]; M.f += [[i + k for k in f] for f in K.f]; M.m += K.m; M.s += K.s
+
+
+def chairs():
+    """choosing an agency: four chairs in a row, and the one you would offer the job to"""
+    small((.80, .50, .09), (.62, .36, .055)); real('chair', (.30, .17, .085), .5, bump=.25, scale=18, vary=.10, spread=.09); real('chair_v', (.10, .022, .50), .36, bump=.08, scale=22, vary=.05, spread=.03, coat=.35)
+    M = Mesh('floor'); M.box('table', -16, 16, -.3, 0, -3, 14); M.build(); M = Mesh('chairs')
+    for i, (x, r) in enumerate(((-3.05, .10), (-1.02, -.05), (1.02, .0), (3.05, -.12))):
+        chair(M, 'chair_v' if i == 2 else 'chair', x, (0, .06, .22, -.03)[i], r, i)
+    M.build()
+    st.world((1, .86, .62), .20)
+    light((-6.5, 6.5, 6), (0, 1, 0), 900, .6, (1, .88, .70)); light((6, 4, 5), (0, 1, 0), 120, 3, (1, .7, .45))
+    light((1.6, 7.6, 3.0), (1.02, .6, .05), 120, .35, (1, .93, .82), spread=32)
+    return dict(cam=((0, 3.0, 17), (0, 1.22, 0), 15.5), focus=(1, 1.2, .3), f=.35, expo=.05)
+
+
 SCENES = {f'shop-{k}': (lambda k=k: shop(k)) for k in ('build', 'find', 'win', 'grow')}
-SCENES.update(city=city, pencils=pencils, lens=lens, keys=keys, scales=scales, answer=answer)
+SCENES.update(city=city, pencils=pencils, lens=lens, keys=keys, scales=scales, answer=answer, rupee=rupee, table=lambda: rupee(False), piles=lambda: rupee(True, True), chairs=chairs)
 
 if __name__ == '__main__':
     for name in A.want.split(','):

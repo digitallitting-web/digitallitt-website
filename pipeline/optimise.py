@@ -36,7 +36,7 @@ for n in ('cups', 'pack', 'shelf'):
         save(im, f'photos/p-{n}.webp', 84, 1000)
         save(im, f'photos/p-{n}-sm.webp', 78, 420)
 # photographs of the scale models (models.py)
-for n, q, w in (('shop-build', 82, 1920), ('shop-find', 82, 1920), ('shop-win', 82, 1920), ('shop-grow', 84, 1920), ('hyderabad', 84, 2400), ('pencils', 84, 1500), ('scales', 84, 1860), ('answer', 84, 1860)):
+for n, q, w in (('shop-build', 82, 1920), ('shop-find', 82, 1920), ('shop-win', 82, 1920), ('shop-grow', 84, 1920), ('hyderabad', 84, 2400), ('pencils', 84, 1500), ('scales', 84, 1860), ('answer', 84, 1860), ('rupee', 84, 1920), ('table', 76, 1920), ('piles', 84, 1860), ('chairs', 84, 1860)):
     f = find('city' if n == 'hyderabad' else n)
     if f:
         save(Image.open(f), f'photos/{n}.webp', q, w)

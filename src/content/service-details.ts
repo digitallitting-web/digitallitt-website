@@ -85,6 +85,7 @@ export const details: Record<string, ServiceDetail> = {
     what: { q: "What does an SEO service do?", a: "An SEO service helps search engines find, understand and trust your website so that it appears for the things your customers search for. The work covers technical health, page content, internal links and mentions from other sites." },
     fit: "Businesses that depend on ads for every enquiry", starts: "A technical and content audit", keep: "All pages, content and search data",
     moreFaqs: [
+      { q: "Which words should people find us by?", a: "The ones buyers type, which are rarely the ones a business uses about itself. Somebody with a toothache in Kondapur types \"tooth pain doctor open now\", not \"advanced dental solutions\". We collect such phrases from search data, your enquiries and your front desk, then give the ones that lead to sales a page each." },
       { q: "Is SEO still worth it now that people ask AI assistants?", a: "Yes. Assistants and search summaries draw on pages that are clear, well structured and trusted, which is the same work. We also write definitions and answers that are easy to quote." },
       { q: "What are AEO and GEO?", a: "They are newer names for getting quoted in answers: answer engine optimization for Google's summaries and voice assistants, generative engine optimization for tools such as ChatGPT. Both need pages that answer one question clearly, facts that agree everywhere and mentions from sources people trust. We treat them as part of SEO." },
       { q: "Should we do SEO or paid search first?", a: "If you need enquiries this month, start with paid search. If you can invest over several months, start SEO alongside it so that you depend less on ads later." },
@@ -123,6 +124,7 @@ export const details: Record<string, ServiceDetail> = {
     fit: "Businesses that know what a customer is worth", starts: "Conversion tracking, tested before spending", keep: "Ad accounts, audiences and history",
     moreFaqs: [
       { q: "Google Ads or Meta Ads: which should we choose?", a: "Google reaches people who are already searching. Meta reaches people who do not know they want you yet. The answer depends on whether customers look for what you sell by name." },
+      { q: "Is the ad budget part of your fee?", a: "No. Google and Meta charge you directly, from an ad account in your name, so you can see every rupee they take. Our fee for planning and running the campaigns is quoted separately." },
       { q: "How soon will we see results from ads?", a: "Traffic starts as soon as campaigns are approved. Judging cost per lead takes longer, because each campaign needs enough conversions to give a reliable answer." },
       { q: "Can our ads run in Telugu or Hindi?", a: "Yes. Google and Meta both accept ads in Telugu, Hindi and English. We often test two languages against each other, because the one people speak at home is not always the one they search in." },
     ],
