@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Act } from "@/components/motion/Act";
@@ -5,23 +6,16 @@ import { Words } from "@/components/motion/Words";
 import { Arrow } from "@/components/ui/Arrow";
 import { experience } from "@/content/team";
 
-/** Three lights that become white where they meet: three specialists, one result. */
-export const Lights3 = () => <div className="mixlights" aria-hidden><i /><i /><i /><b>Your<br />business</b></div>;
-
+/** One used pencil for every year of experience, the oldest worn down the most. */
 export function Who() {
   return (
     <Act id="who" labelledby="who-title" name="Who we are" className="who">
+      <div className="who-pic"><Image src="/photos/pencils.webp" alt="Thirteen colored pencils side by side, from a worn stub to one that is almost new, with fresh shavings around them. Computer-generated image." fill sizes="(min-width: 1024px) 62vw, 100vw" /></div>
       <div className="wrap who-in">
-        <div>
-          <h2 id="who-title" className="t-hero max-w-[13ch]"><Words>Three specialists. One team for you.</Words></h2>
-          <p className="lede rise mt-5 max-w-[44ch]" style={{ "--d": 260 } as CSSProperties}>Digitallitt was started by three people, each experienced in their own field. Together we plan, build and grow your business online, from the first idea to the booked customer.</p>
-          <dl className="who-facts rise" style={{ "--d": 380 } as CSSProperties}>
-            <div><dt>{experience}</dt><dd>years of experience between us</dd></div>
-            <div><dt>13</dt><dd>services under one roof</dd></div>
-          </dl>
-          <p className="rise mt-6" style={{ "--d": 480 } as CSSProperties}><Link href="/about" className="link inline-flex items-center gap-2">Meet the team <Arrow className="size-4.5" /></Link></p>
-        </div>
-        <Lights3 />
+        <h2 id="who-title" className="t-hero max-w-[12ch]"><Words>An experienced team, all yours.</Words></h2>
+        <p className="lede rise mt-5 max-w-[42ch]" style={{ "--d": 260 } as CSSProperties}>Digitallitt is an end-to-end digital marketing agency. People who know strategy, development, search and advertising plan and build together, so your business hears one voice.</p>
+        <p className="who-years rise" style={{ "--d": 380 } as CSSProperties}><b>{experience}</b> <span>years of experience. <br />One pencil for each.</span></p>
+        <p className="rise mt-6" style={{ "--d": 480 } as CSSProperties}><Link href="/about" className="link inline-flex items-center gap-2">Meet the team <Arrow className="size-4.5" /></Link></p>
       </div>
     </Act>
   );

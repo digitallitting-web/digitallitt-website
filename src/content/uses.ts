@@ -1,0 +1,18 @@
+import type { SceneId } from "./scenes";
+
+/** One concrete example of every service in three trades: [id of the trade in content/home.ts, what we would do there]. */
+export const uses: Record<SceneId, [string, string][]> = {
+  strategy: [["studio", "Decide which one customer group to win first, before money goes to five channels."], ["cafe", "Work out which evenings are quiet and plan offers and posts around them."], ["build", "Match the marketing to the project: interest first, site visits next, bookings last."]],
+  branding: [["studio", "A name, a logo and a pitch deck that look as serious as the product."], ["cafe", "Menu, sign, packaging and delivery bags in one style people photograph."], ["salon", "One look for the board outside, the price list and the Instagram grid."]],
+  website: [["clinic", "Doctors, timings and booking on the first screen, readable on any phone."], ["hotel", "Rooms, prices and direct booking without a detour through another site."], ["shop", "A catalog that opens fast on mobile data, with payment in a few taps."]],
+  content: [["cafe", "One morning in the kitchen gives a month of photos and short videos."], ["school", "Teachers answer the questions parents ask, on video and in writing."], ["build", "Progress films from the site that show buyers what was done this month."]],
+  seo: [["school", "Pages for each course and exam, written the way students search."], ["hotel", "Guides to the area that bring guests before they have picked a hotel."], ["studio", "Clear pages for each problem you solve, so that buyers find you by need."]],
+  local: [["clinic", "Correct timings, services and photos on the map, and replies to every review."], ["cafe", "Found for the dish and the neighborhood, with the menu one tap away."], ["salon", "A profile for each branch, with its own photos, offers and reviews."]],
+  management: [["salon", "Before and after photos, open slots and replies to messages on the same day."], ["school", "Results, events and reminders planned around the school year."], ["shop", "New arrivals, sizes and care tips, posted when your buyers are online."]],
+  marketing: [["cafe", "A launch for the new menu with food creators from your own area."], ["studio", "A founder series on LinkedIn that starts conversations with buyers."], ["hotel", "A season campaign built on what past guests liked most."]],
+  performance: [["shop", "Shopping ads that spend more on what sells and pause what does not."], ["build", "Ads by budget and location, so that the sales team calls fewer wrong numbers."], ["clinic", "Search ads for one treatment in the areas patients will travel from."]],
+  conversion: [["shop", "Find where carts are left and fix that step before buying more visitors."], ["hotel", "A gentle reminder for people who looked at dates and did not book."], ["school", "A shorter admission form, tested against the long one."]],
+  leads: [["build", "Brochure requests, calls and WhatsApp messages in one list with a name on each."], ["school", "A free trial class that parents can book without calling."], ["clinic", "A call-back form that reaches the front desk at once."]],
+  crm: [["salon", "A reminder the day before, and a friendly note when it is time to return."], ["build", "Every site visit followed up the next morning, without anyone having to remember."], ["clinic", "Appointment confirmations on WhatsApp for patients who agreed to them."]],
+  analytics: [["shop", "See which ad led to which order, and what was left after costs."], ["cafe", "Compare delivery apps, walk-ins and direct orders on one page."], ["build", "Know what a site visit costs from each channel before the next launch."]],
+};

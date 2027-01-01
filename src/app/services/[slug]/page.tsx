@@ -4,6 +4,7 @@ import { AskButton } from "@/components/assistant/AskButton";
 import { JsonLd } from "@/components/JsonLd";
 import { Lights } from "@/components/scene/Lights";
 import { Scene } from "@/components/scene/Scene";
+import { Trades } from "@/components/home/Trades";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { FaqSection } from "@/components/sections/Faq";
 import { SegmentHero } from "@/components/segments/Segment";
@@ -23,13 +24,13 @@ export async function generateMetadata({ params }: Props) {
   return s ? pageMeta({ title: s.metaTitle, description: s.metaDescription, path: `/services/${s.slug}` }) : {};
 }
 
-/** Every service page has the same order, so visitors can compare: its moving picture, what it is, what is included, the steps, questions. */
+/** Every service page has the same order, so visitors can compare: its moving picture, what it is, what is included, examples from three trades, the steps, questions. */
 export default async function ServicePage({ params }: Props) {
   const s = serviceBySlug((await params).slug);
   if (!s) notFound();
   const url = `${site.url}/services/${s.slug}`;
   const work = projects.find((p) => p.services.includes(s.slug)), reading = insights.find((i) => i.service === s.slug);
-  const parts = [["overview", "Overview"], ["included", "What's included"], ["process", "How we work"], ["faq", "FAQ"]];
+  const parts = [["overview", "Overview"], ["included", "What's included"], ["examples", "Examples"], ["process", "How we work"], ["faq", "FAQ"]];
   const facts = [["Best for", s.fit], ["Starts with", s.starts], ["You keep", s.keep]];
   return (
     <>
@@ -72,6 +73,8 @@ export default async function ServicePage({ params }: Props) {
           </ul>
         </div>
       </section>
+
+      <Trades id={s.scene} />
 
       <section id="process" aria-labelledby="process-t" className="on-light scroll-mt-12 bg-chalk py-12 text-obsidian lg:py-16">
         <div className="wrap">

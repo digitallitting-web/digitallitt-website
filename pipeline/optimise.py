@@ -35,3 +35,15 @@ for n in ('cups', 'pack', 'shelf'):
         im = Image.open(f)
         save(im, f'photos/p-{n}.webp', 84, 1000)
         save(im, f'photos/p-{n}-sm.webp', 78, 420)
+# photographs of the scale models (models.py)
+for n, q, w in (('shop-build', 82, 1920), ('shop-find', 82, 1920), ('shop-win', 82, 1920), ('shop-grow', 84, 1920), ('hyderabad', 84, 2400), ('pencils', 84, 1500), ('scales', 84, 1860), ('answer', 84, 1860)):
+    f = find('city' if n == 'hyderabad' else n)
+    if f:
+        save(Image.open(f), f'photos/{n}.webp', q, w)
+if find('lens'):  # the only one with a see-through background
+    im = Image.open(find('lens')).convert('RGBA')
+    im.resize((900, 900), Image.LANCZOS).save(f'{ROOT}/photos/lens.webp', quality=86, method=6)
+if find('keys'):  # wide for the section on Our Work, cropped for the article
+    im = Image.open(find('keys'))
+    save(im, 'photos/keys-wide.webp', 84, 1860)
+    save(im.crop((im.width - im.height * 3 // 2, 0, im.width, im.height)), 'photos/keys.webp', 84, 1200)

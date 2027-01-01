@@ -7,3 +7,13 @@ export const generalFaqs: { q: string; a: string }[] = [
   { q: "Do you guarantee first place on Google?", a: "No, and nobody honestly can, because search engines decide the order. We commit to the work, explain what we change and report what happened to visits, enquiries and sales." },
   { q: "Who owns the accounts, website and data?", a: "You do. Your website, ad accounts, Google Business Profile, CRM and analytics are set up in your name, and they stay with you if we stop working together." },
 ];
+
+/** Questions shown on the home page. They add to the list above and do not repeat it. */
+export const homeFaqs: { q: string; a: string }[] = [
+  { q: "Do you only work with businesses in Hyderabad?", a: "No. Hyderabad is our home, and we can work with a business anywhere in India or abroad. Calls, files, approvals and reports all work online, and WhatsApp keeps the small questions quick." },
+  { q: "We have never done digital marketing. Where do we begin?", a: "With a conversation about how customers find you today. From that we write a short plan with the one or two things worth doing first. You decide whether to go ahead, and with how much." },
+  { q: "SEO or ads: which one is right for us?", a: "Ads bring visitors quickly and stop when you stop paying. SEO is slower to start and keeps working longer. Many businesses begin with a small ad budget and build SEO next to it, so that they depend less on ads over time." },
+  { q: "Can our business appear in ChatGPT and Google's AI answers?", a: "It can be made more likely. AI answers draw on pages that explain things clearly, on consistent business details and on what others say about you. We work on all three. Nobody can promise a place in an AI answer." },
+  { q: "Which languages can our campaigns use?", a: "Ads and pages can run in English, Telugu, Hindi or a mix. We choose by looking at how your customers search and write, and we test when it is not obvious." },
+  { q: "What happens after we get in touch?", a: "We reply with a few questions or a time to talk. After that conversation you get a written scope and price. Work starts only when you say yes." },
+];

@@ -18,7 +18,7 @@
 .work-reveal { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
 .work-line { position: absolute; inset-block: 0; left: var(--x); width: 3px; translate: -50% 0; opacity: 0; background: #fff; box-shadow: 0 0 22px 4px rgb(123 77 255 / .85); transition: opacity .3s; } article:hover .work-line { opacity: 1; }
 @media (hover: none) { .work-reveal, .work-line { display: none; } }
-.motion [data-act] .curtain { clip-path: inset(100% 0 0 0 round 1rem); transition: clip-path 1.2s cubic-bezier(.7, 0, .15, 1); transition-delay: calc(var(--i) * .18s); } .motion [data-seen] .curtain { clip-path: inset(0 0 0 0 round 1rem); }
+.motion [data-act] .curtain { clip-path: inset(98% 0 0 0 round 1rem); transition: clip-path 1.2s cubic-bezier(.7, 0, .15, 1); transition-delay: calc(var(--i) * .18s); } .motion [data-seen] .curtain { clip-path: inset(0 0 0 0 round 1rem); }
 .motion [data-act] .curtain img { scale: 1.25; transition: scale 1.6s var(--ease-out-soft); transition-delay: calc(var(--i) * .18s); } .motion [data-seen] .curtain img { scale: 1; }
 
 /* ---------- why: six threads ---------- */

@@ -41,10 +41,11 @@ Any host that runs Next.js with Node works. The form, the assistant and the What
 | --- | --- |
 | `src/config/site.ts` | Agency details, and the demonstration business used in every example |
 | `src/content/menu.ts` | The thirteen services in their four groups. Menus, the homepage and the footer read it |
-| `src/content/home.ts` | The four sentences about the services, the industries, and the example lines above the WhatsApp button |
+| `src/content/home.ts` | The four moments of the day, the small print, the areas of Hyderabad, the industries, and the example lines above the WhatsApp button |
+| `src/content/uses.ts` | One example of every service in three trades, shown on the service pages |
 | `src/content/team.ts` | The people on the About page |
 | `src/content/services.ts`, `service-details.ts`, `service-items.ts` | Everything on a service page, including its search title and description |
-| `src/content/faqs.ts` | General questions, shown on the contact page and used by the assistant |
+| `src/content/faqs.ts` | The questions on the homepage and the contact page. The assistant uses both |
 | `src/content/segments.ts` | Headline and text of each service screen, and the wishes in the service finder |
 | `src/content/scenes.ts` | Image descriptions |
 | `src/content/work.ts`, `insights.ts` | Portfolio and articles |
@@ -88,7 +89,10 @@ It only answers people who write first. `HUMAN` pauses it for that person, `STOP
 
 ## How the pages work
 
-- The homepage has five parts: the banner, who we are, the services in four sentences, the industries, and one line that opens WhatsApp with the visitor's own words. Details live on the other pages.
+- The homepage reads: the banner, who we are, what we do, why us, the industries, our work, Hyderabad, questions, and one line that opens WhatsApp with the visitor's own words. Details live on the other pages.
+- "What we do" is one day at a small shop, in four pictures. Dragging the sun along the line, or pressing one of its four moments, changes the time of day, the sentence and the links. It plays once by itself and stops at the first touch.
+- "Read our small print" keeps six promises on a sheet of terms under a magnifying glass. They are real promises to your clients, so change `clauses` in `src/content/home.ts` if one of them is not true for you.
+- "Made in Hyderabad" shows a button for directions as soon as `NEXT_PUBLIC_CONTACT_ADDRESS` is set. Until then the button opens WhatsApp. The labels on the picture follow the positions in `src/components/home/Roots.tsx`.
 - The banner is a film of seven scenes drawn live in the page, not a video file. One dot, the visitor's business, travels through all of them, and at the end of each scene it grows into the background of the next. Each scene can be opened from the list under the headline.
 - The services page shows the four groups as stories. Each fills one screen on a laptop, moves sideways by swipe, by its names or by itself, and stops moving by itself as soon as somebody touches it. The same animation opens the service's own page.
 - Every service screen plays its animation when it arrives and stops when it leaves the window. Many react to the visitor: the lamp in Strategy, the four brands in Branding, the browser window in Website, the clock in Performance, the funnel in Conversion and the months in Analytics. The code for a screen is loaded shortly before it is needed.
@@ -99,7 +103,7 @@ It only answers people who write first. `HUMAN` pauses it for that person, `STOP
 
 ## Adding a case study
 
-Add an entry to `projects` in `src/content/work.ts` with `demonstration: false`. Put images in `public/photos`. `results` and `quote` are optional, so fill them only with figures and words the client has approved. Each result needs a `source`. The notice about demonstration projects disappears when none are left. Demonstrations are left out of the sitemap.
+Add an entry to `projects` in `src/content/work.ts` with `demonstration: false`. Put images in `public/photos`. The first five projects also appear as doors on the homepage, in the order of the list. `results` and `quote` are optional, so fill them only with figures and words the client has approved. Each result needs a `source`. The notice about demonstration projects disappears when none are left. Demonstrations are left out of the sitemap.
 
 ## Search
 
@@ -122,6 +126,7 @@ You only need this to change the pictures. It uses Blender 5 as a Python module 
 
 1. `textures.py` makes the surfaces, `prints.js` the posters, phone screens and papers seen in the photographs.
 2. `stills.py <work_dir> <scene>` takes a photograph.
-3. `optimise.py <renders_dir>` writes the files in `public`.
+3. `models.py <work_dir> <scene>` builds and photographs the shop in its four hours, the city, the pencils, the magnifying glass, the keys, the scales and the shop in a speech bubble.
+4. `optimise.py <renders_dir>` writes the files in `public`.
 
 Each script states its arguments at the top.

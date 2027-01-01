@@ -24,7 +24,9 @@ export const organisation = () => ({
   image: `${site.url}/og.jpg`,
   ...(site.email && { email: site.email }),
   ...(site.phone && { telephone: site.phone }),
-  ...(site.address && { address: site.address }),
+  address: { "@type": "PostalAddress", ...(site.address && { streetAddress: site.address }), addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" },
+  areaServed: [{ "@type": "City", name: "Hyderabad" }, { "@type": "State", name: "Telangana" }, { "@type": "Country", name: "India" }],
+  knowsLanguage: ["en", "te"],
   sameAs: Object.values(site.social).filter(Boolean),
 });
 

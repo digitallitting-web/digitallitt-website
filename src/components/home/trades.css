@@ -1,0 +1,8 @@
+.trades { scroll-margin-top: 3rem; background: #fff; color: #17102c; padding-top: 3rem; overflow: clip; } .trades ul { margin-top: 1.8rem; display: grid; }
+.trades li { --glass: #fff6dc; position: relative; display: grid; grid-template-columns: 1fr 7rem; column-gap: 1rem; align-content: start; background: var(--sky); padding: 1.6rem var(--gutter) 0; overflow: clip; } .trades li p { margin-top: .5rem; padding-bottom: 1.6rem; line-height: 1.45; font-weight: 500; max-width: 34ch; }
+.trades svg { grid-area: 1 / 2 / 3; align-self: end; display: block; width: 100%; overflow: visible; } .trades use { stroke: #17102c; stroke-width: 3; stroke-linejoin: round; }
+.motion .trades svg { translate: 0 70%; transition: translate .9s calc(var(--i) * .13s + .1s) cubic-bezier(.3, 1.25, .5, 1); } .motion .trades[data-seen] svg { translate: 0; }
+@media (min-width: 768px) {
+  .trades { padding-top: 4rem; } .trades ul { grid-template-columns: repeat(3, 1fr); } .trades li { display: flex; flex-direction: column; padding: 2rem clamp(1.2rem, 2.4vw, 2.6rem) 0; } .trades li:first-child { padding-left: max(var(--gutter), (100% - 1rem) * 0); }
+  .trades svg { width: min(76%, 15rem, 34svh); align-self: center; margin-top: auto; }
+}

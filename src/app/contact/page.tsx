@@ -2,11 +2,12 @@ import { Contact } from "@/components/sections/ContactMethods";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { FaqTalk } from "@/components/sections/Faq";
 import { AskButton } from "@/components/assistant/AskButton";
+import { Roots } from "@/components/home/Roots";
 import { Trail } from "@/components/ui/PageIntro";
 import { generalFaqs } from "@/content/faqs";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({ title: "Contact a Digital Marketing Agency", description: "Talk to Digitallitt about branding, websites, SEO, social media or ads. Send an enquiry, message us on WhatsApp or ask our assistant a question first.", path: "/contact" });
+export const metadata = pageMeta({ title: "Contact Our Hyderabad Marketing Team", description: "Talk to Digitallitt in Hyderabad about branding, websites, SEO, social media or ads. Send an enquiry, message us on WhatsApp or ask our assistant a question first.", path: "/contact" });
 
 export default function ContactPage() {
   return (
@@ -15,7 +16,7 @@ export default function ContactPage() {
         <div>
           <Trail items={[["Home", "/"], ["Contact", "/contact"]]} />
           <h1 className="t-hero mt-3 max-w-[9ch]">Write us a short letter.</h1>
-          <p className="lede mt-4 max-w-[36ch]">We already started it for you. Fill in the gaps, and one of the three of us will write back.</p>
+          <p className="lede mt-4 max-w-[36ch]">We already started it for you. Fill in the gaps, and one of us will write back.</p>
           <Contact heading="h2" place="contact" />
         </div>
         <EnquiryForm source="contact" />
@@ -24,6 +25,7 @@ export default function ContactPage() {
         <p className="lede mt-4 max-w-[34ch]">Straight answers about cost, time and ownership.</p>
         <AskButton className="btn btn-ghost mt-6" place="faq">Ask something else</AskButton>
       </FaqTalk>
+      <Roots />
     </>
   );
 }

@@ -1,12 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Act } from "@/components/motion/Act";
 import { Words } from "@/components/motion/Words";
-import { JsonLd } from "@/components/JsonLd";
 import { Arrow } from "@/components/ui/Arrow";
-
-type QA = { q: string; a: string };
-
-const FaqData = ({ faqs }: { faqs: QA[] }) => <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />;
+import { FaqData, type QA } from "./FaqData";
 
 /** Questions and answers with FAQ structured data. The answers are in the page even while closed, so search engines read them. */
 export function FaqList({ faqs, h: H = "h3", name }: { faqs: QA[]; h?: "h3" | "h2"; name: string }) {

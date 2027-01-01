@@ -4,7 +4,7 @@ import { Trail } from "@/components/ui/PageIntro";
 import { team, type Person } from "@/content/team";
 import "./team.css";
 
-/** what each of the three does, drawn in one colour around the dot from the opening film */
+/** what each person does, drawn in one colour around the dot from the opening film */
 const Craft = ({ kind }: { kind: Person["craft"] }) => (
   <svg viewBox="0 0 400 260" className={`craft craft-${kind}`} fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     {kind === "lead" && <><g className="c-ring"><ellipse cx="200" cy="130" rx="92" ry="92" strokeOpacity=".9" /><circle cx="292" cy="130" r="13" fill="currentColor" stroke="none" /></g><g className="c-ring two"><ellipse cx="200" cy="130" rx="156" ry="156" strokeOpacity=".45" /><circle cx="44" cy="130" r="19" fill="currentColor" stroke="none" /><circle cx="356" cy="130" r="8" fill="currentColor" stroke="none" /></g><circle cx="200" cy="130" r="42" className="c-dot" stroke="none" /></>}
@@ -19,7 +19,7 @@ export function Team() {
       <div className="wrap">
         <Trail items={[["Home", "/"], ["About", "/about"]]} />
         <div className="mt-2 grid items-end gap-x-14 gap-y-4 lg:grid-cols-[1.2fr_1fr]">
-          <h1 id="team-title" className="t-hero max-w-[16ch]">Three people started this. <span className="block">You get all three.</span></h1>
+          <h1 id="team-title" className="t-hero max-w-[16ch]">Experienced in every part. <span className="block">Working as one team.</span></h1>
           <p className="lede max-w-[52ch] lg:pb-2">Digitallitt is an end-to-end digital marketing agency. Each of us is experienced in our own field, and we work on your business together, so there is one team to call and one plan to follow.</p>
         </div>
         <ul className="team-list">
